@@ -1,8 +1,12 @@
-# Jiguin · 지구인
+# JiguIN · 지구인
+
+**Our shared home and our greatest destination.**
+
+In Korean, *jigu* (지구) means Earth and *in* (인, 人) means person. Together, they mean “Earthling.” The capital **IN** in **JiguIN** also captures the moment you turn down an unfamiliar street and step into the daily life of a place.
 
 [한국어](README.md) · [Local use](#use-it-on-one-computer) · [Self-hosting](#sync-your-own-devices) · [Dependencies and data sources](THIRD_PARTY.md)
 
-Jiguin is a Korean-language travel planner for desktop and mobile. Group places by day, change the order of stops, and check the route on the map. A hotel booking adds check-in and check-out to the corresponding days. You can plan with someone else by sharing selected trips on your own Firebase project.
+JiguIN is a Korean-language travel planner for desktop and mobile. Group places by day, change the order of stops, and check the route on the map. A hotel booking adds check-in and check-out to the corresponding days. You can plan with someone else by sharing selected trips on your own Firebase project.
 
 <p align="center">
   <img src="docs/home.png" width="31%" alt="Private and shared trips">
