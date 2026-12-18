@@ -1,0 +1,111 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function googleUser() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string;
+    }
+    function administrator() {
+      let email = 'GOOGLE_EMAIL_HERE';
+      return googleUser() && email.matches('^[^@ ]+@[^@ ]+$')
+        && request.auth.token.email.lower() == email.lower();
+    }
+    function pair() {
+      return get(/databases/$(database)/documents/family/pair).data;
+    }
+    function partner(data) {
+      return googleUser() && data.email == request.auth.token.email.lower()
+        && data.ownerUid != request.auth.uid;
+    }
+    function mine(uid) {
+      return googleUser() && uid == request.auth.uid
+        && (administrator() || partner(pair()));
+    }
+    function canEdit(uid, tripId) {
+      let grant = pair();
+      return partner(grant) && grant.ownerUid == uid && tripId in grant.trips;
+    }
+    match /family/pair {
+      function validPair() {
+        let p = request.resource.data;
+        return p.keys().hasOnly(['ownerUid','email','trips'])
+          && p.ownerUid == request.auth.uid && p.email is string
+          && p.email.size() <= 254 && p.email == p.email.lower()
+          && p.email.matches('^[^@ /]+@[^@ /]+[.][^@ /]+$')
+          && p.email != request.auth.token.email.lower()
+          && p.trips is list && p.trips.size() <= 100;
+      }
+      allow get: if administrator() || partner(resource.data);
+      allow create: if administrator() && validPair() && request.resource.data.trips.size() == 0;
+      allow update: if administrator() && validPair()
+        && request.resource.data.email == resource.data.email
+        && resource.data.ownerUid == request.auth.uid;
+      allow delete: if administrator() && resource.data.ownerUid == request.auth.uid;
+    }
+    match /owners/{uid}/private/flight {
+      allow get, delete: if mine(uid);
+      allow create, update: if mine(uid)
+        && request.resource.data.keys().hasOnly(['serviceKey'])
+        && request.resource.data.serviceKey is string
+        && request.resource.data.serviceKey.matches('^[A-Za-z0-9+/_=-]{12,256}$');
+    }
+    match /owners/{uid}/trips/{tripId} {
+      function live(h) {
+        return h.parts > 0 && h.get('deletedAt',0) == 0;
+      }
+      // A guest cannot change the revision without replacing every live part.
+      function hasPart(n, slot) {
+        return request.resource.data.parts <= n ||
+          getAfter(/databases/$(database)/documents/owners/$(uid)/trips/$(tripId)/parts/$(slot)).data.version
+            == request.resource.data.version;
+      }
+      function bodyWritten() {
+        return hasPart(0,'0') && hasPart(1,'1') && hasPart(2,'2') && hasPart(3,'3')
+          && hasPart(4,'4') && hasPart(5,'5') && hasPart(6,'6') && hasPart(7,'7');
+      }
+      function validHead() {
+        let h = request.resource.data;
+        return tripId.matches('^[a-zA-Z0-9_-]{1,96}$')
+          && h.keys().hasOnly(['version','parts','deletedAt'])
+          && h.get('deletedAt',0) is int && h.get('deletedAt',0) >= 0
+          && h.version is string && h.version.matches('^[a-zA-Z0-9]{20}$')
+          && h.parts is int && h.parts >= 0 && h.parts <= 8;
+      }
+      allow get: if mine(uid) || (canEdit(uid,tripId) && live(resource.data));
+      allow list: if mine(uid);
+      allow create: if mine(uid) && validHead();
+      allow update: if validHead() && (mine(uid) || (
+        canEdit(uid,tripId) && live(resource.data) && live(request.resource.data)
+        && request.resource.data.deletedAt == 0
+        && request.resource.data.version != resource.data.version && bodyWritten()));
+      match /parts/{partId} {
+        function head() {
+          return get(/databases/$(database)/documents/owners/$(uid)/trips/$(tripId)).data;
+        }
+        function newHead() {
+          return getAfter(/databases/$(database)/documents/owners/$(uid)/trips/$(tripId)).data;
+        }
+        function changingSharedTrip() {
+          return canEdit(uid,tripId) && live(head()) && live(newHead())
+            && head().version != newHead().version;
+        }
+        function validPart() {
+          let b = request.resource.data;
+          let h = newHead();
+          return partId.matches('^[0-7]$') && int(partId) < h.parts
+            && b.keys().hasOnly(['version','payload'])
+            && b.version == h.version && b.payload is bytes
+            && b.payload.size() > 0 && b.payload.size() <= 750000;
+        }
+        allow get: if mine(uid) || (canEdit(uid,tripId) && live(head())
+          && partId.matches('^[0-7]$') && int(partId) < head().parts
+          && resource.data.version == head().version);
+        allow create, update: if (mine(uid) || changingSharedTrip()) && validPart();
+        allow delete: if (mine(uid) || changingSharedTrip()) && partId.matches('^[0-7]$')
+          && int(partId) >= newHead().parts;
+      }
+    }
+  }
+}

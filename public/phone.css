@@ -1,0 +1,73 @@
+@media(max-width:700px) {
+  body.on-trip-index {--edge:clamp(16px,5.3vw,30px)}
+  .on-trip-index .sitehead {display:none}
+  .on-trip-index main {padding:clamp(18px,3svh,30px) var(--edge) calc(90px + env(safe-area-inset-bottom))}
+  .trip-index {grid-template-columns:minmax(0,1fr) auto;column-gap:8px;grid-template-areas:"title info" "cover cover" "search search" "scope order" "list list"}
+  .trip-index h1 {font-size:clamp(1.625rem,7.1vw,2rem);font-weight:500;letter-spacing:-.01em}
+  .index-info {display:grid;grid-area:info;place-items:center;justify-self:end;width:44px;height:42px;margin-right:-9px;color:#334254;border-radius:12px}
+  .index-info:hover {background:#f3f6fa}
+  #featuredTrip {margin:15px 0 20px}
+  .next-cover {--stub:26.5%;--cut:7px;border-radius:19px;background:radial-gradient(ellipse 62% 123% at 32% 104%,#f6fbff94,transparent),linear-gradient(114deg,#deefff,#d3e8ff 58%,#bddbff)}
+  .cover-body {padding:clamp(15px,4.8vw,23px) clamp(10px,3.75vw,22px) clamp(17px,5vw,26px) clamp(16px,5vw,26px)}
+  .cover-tag {display:flex;align-items:center;gap:12px;font-size:.875rem;font-weight:500;white-space:nowrap}
+  .flight-art {position:static;transform:none;flex:1;min-width:0;max-width:158px;margin-left:auto;display:flex;height:20px;align-items:center;justify-content:flex-end}
+  .flight-art .flight-wide {display:none}
+  .flight-art .flight-small {display:block}
+  .route-trail {stroke-dasharray:3 4;stroke-width:1.35}
+  .route-origin {stroke-width:1.4}
+  .cover-name {font-size:clamp(1.425rem,6.55vw,1.95rem);margin:11px 0 6px}
+  .cover-dates {font-size:clamp(.875rem,3.92vw,1.045rem);font-weight:400;letter-spacing:-.01em}
+  .cover-detail {font-size:clamp(.8125rem,3.55vw,.95rem);line-height:1.45;margin-top:2px}
+  .ticket-stub {font-size:clamp(.8125rem,3.42vw,.97rem);gap:5px}
+  .ticket-stub b {font-size:clamp(1.75rem,8.45vw,2.75rem)}
+  .ticket-stub[data-size="4"] b {font-size:clamp(1.66rem,7.5vw,2.48rem)}
+  .ticket-stub[data-size="5"] b {font-size:clamp(1.36rem,6.25vw,2.18rem)}
+  .ticket-stub[data-size="6"] b {font-size:clamp(1rem,4.65vw,1.88rem)}
+  .ticket-stub::before {width:1px;background:repeating-linear-gradient(#578ac67d 0 4px,transparent 4px 8px)}
+  .lookup-trip {min-height:43px}
+  .tile-scope {align-self:center;min-height:54px;font-size:1.035rem;gap:5px}
+  .pick-tripOrder {font-size:.89rem}
+  .tile-grid {margin:0;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(12px,4.15vw,22px);row-gap:0}
+  .trip-tile {padding:18px 0 20px;min-height:134px}
+  .tile-top {gap:9px}
+  .tile-flag {width:42px;border-radius:6px}
+  .tile-flag .ic {width:19px;height:19px}
+  .tile-meta,.tile-meta span:last-child {font-size:.8275rem}
+  .trip-tile strong {margin:12px 0 4px;font-size:clamp(1.025rem,4.65vw,1.25rem);letter-spacing:-.01em}
+  .tile-date {font-size:clamp(.8rem,3.5vw,.94rem);letter-spacing:-.01em}
+  .index-empty {margin-top:0}
+  .home-dock {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;position:fixed;bottom:0;left:0;right:0;z-index:75;justify-self:stretch;padding:17px var(--edge) calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent 0,#fff 15px)}
+  .home-dock button {padding:0 4px;min-height:49px;border-radius:14px;font-size:clamp(.9rem,3.95vw,1.03rem);font-weight:500}
+  .dock-primary {order:0}
+}
+@media(max-width:359px) {
+  .trip-index {column-gap:4px}
+  .tile-scope {font-size:.9375rem;gap:3px}
+  .pick-tripOrder {font-size:.825rem}
+  .trip-tile strong {font-size:.97rem}
+  .tile-date {font-size:.777rem}
+  .cover-body {padding-left:13px;padding-right:10px}
+  .cover-tag {gap:8px}
+  .cover-dates {font-size:.815rem}
+  .cover-detail {font-size:.795rem}
+}
+@media(max-width:315px) {
+  .tile-grid {grid-template-columns:minmax(0,1fr)}
+  .trip-index {grid-template-areas:"title info" "cover cover" "search search" "scope scope" "order order" "list list"}
+  .ticket-stub b {font-size:1.3rem}
+}
+@media (max-width:700px) {
+  .home-top {
+    grid-area:1 / 1 / 2 / -1;gap:7px;position:sticky;top:0;z-index:74;
+    background:white;margin-block:-8px;padding-block:8px;
+  }
+  .home-top h1 {margin-right:auto}
+  .flag-picker {font-size:.875rem;gap:7px}
+  .flag-picker button {min-height:35px;min-width:49px}
+  .home-top .index-info {flex:none}
+}
+@media (max-width:350px) {
+  .flag-picker span {display:none}
+  .home-top {gap:4px}
+  .flag-picker button {min-width:44px}
+}

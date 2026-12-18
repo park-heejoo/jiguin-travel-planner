@@ -1,0 +1,53 @@
+// Precache a versioned, closed list of public app files. Never intercept
+// authentication, user data, flight APIs or arbitrary third-party requests.
+const prefix='jiguin-shell-';
+const name=prefix+'__VERSION__';
+const gate='__GATE__';
+const files=new Set(__FILES__);
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(name);
+  await cache.addAll([...files].map(path=>new Request(path,{cache:'reload'})));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  await self.clients.claim();
+  await Promise.all((await caches.keys()).filter(k=>k.startsWith(prefix)&&k!==name).map(k=>caches.delete(k)));
+})()));
+self.addEventListener('message',event=>{
+  if(event.data!=='check-shell'||!event.ports[0])return;
+  event.waitUntil((async()=>{
+    const keys=await (await caches.open(name)).keys();
+    const paths=new Set(keys.map(req=>{const u=new URL(req.url);return u.pathname+u.search}));
+    event.ports[0].postMessage([...files].every(path=>paths.has(path))?gate:'');
+  })());
+});
+async function openApp(request){
+  try{
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),4200);
+    try{
+      const response=await fetch(request,{signal:controller.signal});
+      if(response.ok)return response;
+    }finally{clearTimeout(timer)}
+  }catch{}
+  return (await (await caches.open(name)).match('/'))||new Response(
+    '<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>지구인</title><main style="font:16px/1.8 system-ui;margin:20vh auto;max-width:340px;padding:24px;color:#253c34"><h1 style="color:#07864e">지구인</h1>오프라인 파일이 없어요. 인터넷에 연결해 한 번 더 열어 주세요.<p><a href="/">다시 시도</a></p></main></html>',
+    {status:503,headers:{'Content-Type':'text/html;charset=UTF-8','Cache-Control':'no-store'}});
+}
+self.addEventListener('fetch',event=>{
+  const req=event.request,url=new URL(req.url);
+  if(req.method!=='GET'||url.origin!==self.location.origin||url.pathname.startsWith('/__/'))return;
+  if(req.mode==='navigate'){
+    if(url.pathname==='/'||url.pathname==='/index.html')event.respondWith(openApp(req));
+    return;
+  }
+  if(!files.has(url.pathname+url.search)||url.pathname==='/')return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(name);
+    const saved=await cache.match(req);
+    if(saved)return saved;
+    const res=await fetch(req);
+    if(res.ok&&!res.redirected)await cache.put(req,res.clone()).catch(()=>{});
+    return res;
+  })());
+});

@@ -1,0 +1,38 @@
+{
+  "format": "tripnote-study-1",
+  "trip": {
+    "name": "부산 · 경주",
+    "country": "KR",
+    "start": "2030-05-03",
+    "cities": "부산 · 경주",
+    "days": [
+      {"title": "부산 바다와 첫 인사", "city": "부산", "stops": [["gimhae", "10:00"], ["market", "12:30"], ["beach", "15:00"], ["bridge", "18:00"]]},
+      {"title": "골목을 따라 걷기", "city": "부산", "stops": [["museum", "10:30"], ["park", ""], ["hall", "19:00"]]},
+      {"title": "경주로 가는 기차", "city": "부산 · 경주", "stops": [["busan", "09:00"], ["gyeongju", "09:35"], ["tower", "11:30"]]}
+    ],
+    "saved": ["gimhae", "market", "beach", "bridge", "museum", "park", "hall", "busan", "gyeongju", "tower", "note"],
+    "custom": {
+      "gimhae": {"name": "김해국제공항", "category": "교통", "tag": "공항", "city": "부산", "ic": "Plane", "xy": [35.1796, 128.9382]},
+      "market": {"name": "광안리 해변시장", "category": "쇼핑", "tag": "시장", "city": "부산", "ic": "ShoppingBag", "xy": [35.1572, 129.1258], "note": "점심을 먹고 시장을 둘러보기"},
+      "beach": {"name": "광안리해수욕장", "category": "관광지", "tag": "해변", "city": "부산", "ic": "MapPin", "xy": [35.1531, 129.1189]},
+      "bridge": {"name": "민락수변공원", "category": "관광지", "tag": "산책", "city": "부산", "ic": "TreePine", "xy": [35.1547, 129.1345]},
+      "museum": {"name": "부산시립미술관", "category": "관광지", "tag": "전시", "city": "부산", "ic": "Landmark", "xy": [35.1667, 129.1376]},
+      "park": {"name": "APEC 나루공원", "category": "관광지", "tag": "공원", "city": "부산", "ic": "TreePine", "xy": [35.1685, 129.1258]},
+      "hall": {"name": "영화의전당", "category": "관광지", "tag": "공연장", "city": "부산", "ic": "Landmark", "xy": [35.1714, 129.1273]},
+      "busan": {"name": "부산역", "category": "교통", "tag": "기차역", "city": "부산", "ic": "TrainFront", "xy": [35.1152, 129.0415]},
+      "gyeongju": {"name": "경주역", "category": "교통", "tag": "기차역", "city": "경주", "ic": "TrainFront", "xy": [35.7984, 129.1385]},
+      "tower": {"name": "첨성대", "category": "관광지", "tag": "문화유산", "city": "경주", "ic": "Landmark", "xy": [35.8347, 129.2191]},
+      "note": {"name": "준비물", "category": "기타", "tag": "메모", "ic": "NotebookPen", "note": "가벼운 겉옷과 보조 배터리 챙기기"}
+    },
+    "bookings": [
+      {"id": "flight01", "kind": "flight", "day": 0, "from": "김포", "to": "김해", "subfrom": "GMP", "subto": "PUS", "at": "09:00", "end": "10:00", "point": ["gimhae"], "info": "시연용 가상 항공편"},
+      {"id": "dining01", "kind": "dining", "day": 0, "from": "바다 식탁", "subfrom": "광안리점", "at": "12:30", "end": "", "guests": "2", "point": []},
+      {"id": "stay01", "kind": "stay", "day": 0, "until": 2, "from": "해변 스테이", "subfrom": "광안리", "at": "15:00", "end": "08:00", "point": []},
+      {"id": "tour01", "kind": "tour", "day": 0, "from": "광안대교 노을 투어", "subfrom": "민락수변공원", "at": "18:00", "end": "19:30", "guests": "2", "point": []},
+      {"id": "entry01", "kind": "entry", "day": 1, "from": "바다의 색 특별전", "subfrom": "부산시립미술관", "at": "10:30", "end": "", "guests": "2", "point": []},
+      {"id": "show01", "kind": "show", "day": 1, "from": "봄밤의 재즈 콘서트", "subfrom": "영화의전당", "at": "19:00", "end": "20:30", "seat": "B열", "guests": "2", "point": []},
+      {"id": "rail01", "kind": "rail", "day": 2, "from": "부산역", "to": "경주역", "subfrom": "", "subto": "", "at": "09:00", "end": "09:35", "point": ["busan", "gyeongju"]},
+      {"id": "other01", "kind": "other", "day": 2, "from": "캐리어 보관", "subfrom": "경주역", "at": "09:45", "end": "", "point": []}
+    ]
+  }
+}

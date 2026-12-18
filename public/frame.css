@@ -1,0 +1,173 @@
+/* Trip list, centered order menu and responsive brand marks. */
+html{scrollbar-width:thin;scrollbar-color:#dae2de transparent}
+.period-top .compact-mark{display:none}
+.period-group{align-items:center}
+.period-group .period-sort{display:block;width:148px;position:relative;font-size:.895rem;font-weight:520}
+.period-group .period-sort .sort-head{
+ display:flex;align-items:center;justify-content:center;position:relative;width:100%;min-height:40px;
+ padding:0 21px;line-height:1.3;white-space:nowrap;text-align:center;letter-spacing:-.023em;border-radius:12px
+}
+.period-sort .sort-head svg{right:7px;top:50%;transform:translateY(-50%);width:16px;height:16px}
+.sort-head[aria-expanded=true] svg{transform:translateY(-50%) rotate(180deg)}
+.period-sort .sort-head:is(:hover,[aria-expanded=true]){background:#f2f7f4;color:#12704c}
+#order-options{
+ z-index:15;position:absolute;top:calc(100% + 4px);left:0;right:0;display:grid;gap:2px;
+ padding:4px;background:#fff;color:#3e4c46;border:1px solid #e6eee9;border-radius:14px;
+ box-shadow:0 4px 18px #1b362317,0 2px 4px #1b362308
+}
+#order-options.above{top:auto;bottom:calc(100% + 4px)}
+#order-options button{min-height:38px;border-radius:10px;text-align:center;display:grid;place-items:center;letter-spacing:-.023em}
+#order-options button:hover{background:#f3f6f5}
+#order-options button[aria-checked=true]{background:#e5f5ed;color:#096744;font-weight:660}
+#order-options button:focus-visible{outline:2px solid #3b976d;outline-offset:-2px}
+.period-year{margin-inline:18px clamp(22px,2.8vw,34px)}
+.period-status{padding-right:0}
+.period-year .period-sort{margin-right:-10px}
+.travel-board #stoplist{padding-left:6px}
+.nav-mark{display:block;width:58px;height:auto;transform:translate(-4px,-3px)}
+@media(min-width:820px){
+ .rail-brand img{width:122px}
+ .b-rail{padding-top:clamp(25px,4.2vh,43px)}
+ .desk-search{margin-top:clamp(16px,2.8vh,26px)}
+ .period-home{padding-top:clamp(30px,5.1vh,62px)}
+ /* The home logo and the back arrow both lead to the trip list. */
+ .period-home.all-trips{position:relative}
+ .period-top h1,.period-top:not(:has(.desk-scope:not([hidden]))){display:none}
+ .period-top .desk-scope:not([hidden]){margin:0}
+ .period-home:has(.featured-trip):not(:has(.desk-scope:not([hidden]))) .period-add{
+   position:absolute;top:24px;right:25px;grid-area:list;height:37px;align-self:start;
+   padding:0 15px 0 13px;font-size:.9rem
+ }
+ .period-home:has(.featured-trip):not(:has(.desk-scope:not([hidden]))) .featured-trip{margin-top:0}
+ .period-home:has(.featured-trip):not(:has(.desk-scope:not([hidden]))) .featured-trip :is(strong,.featured-status){max-width:calc(100% - 95px)}
+ .trip-view .sitehead .bar{min-height:65px}
+ .sitehead .bar .brand{position:relative;left:12px;top:-3px}
+ .sitehead .bar .brand img{width:96px;height:auto}
+ .sitehead .bar{display:grid;grid-template-columns:1fr auto 1fr}
+ .sitehead .brand{justify-self:start}.sitehead .info{justify-self:end}
+}
+@media(min-width:641px){#topnav a[href="#home"]{display:none}}
+@media(min-width:641px) and (max-width:819px){
+ .sitehead .bar .brand{position:relative;left:8px;top:-2px}
+ .sitehead .bar .brand img{width:91px;height:auto}
+}
+@media(max-width:819px){
+ .period-top h1 .home-title{display:none}
+ .period-top h1 .compact-mark{display:block;width:clamp(96px,26.25vw,112px);height:auto;transform:translate(12px,-4px)}
+ .on-trip-index main{height:100%;min-height:0;padding-top:calc(17px + env(safe-area-inset-top));padding-bottom:86px}
+ body.on-trip-index{--edge:clamp(15px,5vw,30px);--dock:0}
+ .all-trips .featured-trip{margin-top:16px}
+ .period-year{margin-inline:clamp(10px,3.8vw,19px)}
+ .period-year .period-sort{margin-right:-10px;width:136px;font-size:.865rem}
+ .period-group .period-sort .sort-head{padding-inline:18px}
+ .period-sort .sort-head svg{right:3px;width:15px;height:15px}
+ .travel-board #stoplist{padding-left:4px}
+}
+@media(max-width:370px){
+ .period-year{margin-inline:8px}.period-year .period-status{margin-left:0}
+ .period-year .period-row{column-gap:9px}
+}
+@media(min-width:820px) and (max-height:620px){
+ .rail-brand img{width:105px}.sitehead .bar .brand img{width:86px}
+ .trip-view .sitehead .bar{min-height:56px}
+}
+
+/* Let the app fill the phone, and frame the sheet only on a large screen. */
+html:root{
+ height:100%;background:white;overflow:hidden;display:grid;place-items:center;
+ grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)
+}
+html body:is(.trip-view,.on-trip-index){
+ position:relative;overflow:hidden;min-height:0;background:white;
+ width:100%;height:100vh;height:100dvh
+}
+@media(min-width:820px) and (min-height:541px){
+html body:is(.trip-view,.on-trip-index){
+ --inset:clamp(20px,3.4vw,78px);
+ --vertical:clamp(14px,3.2dvh,48px);
+ width:min(1701px,calc(100% - 2 * var(--inset)));height:calc(100vh - 2 * var(--vertical));
+ height:min(1100px,calc(100dvh - 2 * var(--vertical)));
+ border-radius:clamp(19px,1.9vw,34px);
+ box-shadow:0 16px 54px rgb(51 73 61 / .083),0 3px 11px rgb(51 73 61 / .045),0 0 0 1px #e8edea
+}
+}
+body.on-trip-index main{
+ height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-color:#e1e7e4 transparent
+}
+.on-trip-index .b-rail{position:absolute;height:100%}
+body.on-trip-index main:is(:has(.card-comparison),:has(.palette-page)){height:100%;overflow-y:auto}
+.trip-form .date-notice{font-size:.86rem;line-height:1.5;color:#596c63;font-weight:450;word-break:keep-all}
+.trip-form[hidden],#tripCalendar[hidden]{display:none}
+.trip-form :is(label,input,.trip-dates){min-width:0;max-width:100%}
+.trip-dates{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+#tripRange{display:flex;width:100%;align-items:center;gap:9px;text-align:left;color:var(--ink);border:1px solid #cdd7e0;border-radius:9px;min-height:44px;padding:10px 12px;font-size:1rem;line-height:1.4;word-break:keep-all}
+#tripRange.is-empty,#tripRange svg{color:#687770}
+#tripRange svg{flex:none}
+#tripRange svg:last-child{margin-left:auto}
+#tripRange:hover{border-color:#17865d}
+#tripCalendar{--green:#078357;--tint:#e5f5ee;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 8px}
+#tripCalendar>div{grid-column:1/-1}
+.range-status{color:#22654f;background:#eff8f4;border-radius:12px;text-align:center;line-height:1.45;font-size:.96rem;padding:11px 5px;word-break:keep-all;font-weight:580}
+.range-heading{display:flex;align-items:center;justify-content:center;gap:2px}
+.range-heading button{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:#394e47}
+.range-heading button:first-child{margin-right:auto}
+.range-heading button:last-child{margin-left:auto}
+.range-heading select{padding:5px 2px;font-size:1rem;font-weight:650;color:var(--ink);border:0;background:transparent;cursor:pointer}
+.range-week,.range-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.range-week{color:#67746e;font-size:.88rem;font-weight:520}
+.range-grid{row-gap:3px;margin-bottom:6px}
+.range-grid button{position:relative;display:grid;place-items:center;height:42px;font-size:.97rem;font-variant-numeric:tabular-nums}
+.range-grid button span{position:relative;display:grid;place-items:center;width:min(39px,100%);aspect-ratio:1;border-radius:50%}
+.range-grid .today span{box-shadow:inset 0 0 0 1px #8bc6af;color:#08764c;font-weight:670}
+.range-grid :is(.between,.start,.end):before{content:'';position:absolute;inset:3px 0;background:var(--tint)}
+.range-grid .start:before{left:50%}
+.range-grid .end:before{right:50%}
+.range-grid:not(.has-range) .start:before{display:none}
+.range-grid :nth-child(7n+1):before{border-radius:20px 0 0 20px}
+.range-grid :nth-child(7n):before{border-radius:0 20px 20px 0}
+@media(hover:hover){
+ .range-grid button:hover span,.range-heading button:hover{background:#def1e8}
+}
+.range-grid button:is(.start,.end) span{background:var(--green);color:white;font-weight:660;box-shadow:none}
+#tripCalendar .range-apply,.trip-form .btn{background:#078357;color:white}
+#tripCalendar .range-cancel{background:#f1f5f3;color:#385749}
+#tripCalendar :focus-visible{outline:2px solid #0e7850;outline-offset:1px}
+@media(max-width:420px){
+ #tripRange{gap:6px;padding:10px;font-size:.94rem}
+ .range-grid button{height:40px}
+ .range-status{font-size:.92rem}
+}
+.trip-country{min-width:0;display:grid;gap:6px}
+.trip-country .country-search{position:relative;min-width:0}
+.trip-country #countryQuery{padding-right:42px;min-width:0;font-size:16px}
+.trip-country button:not([hidden]){position:absolute;top:0;bottom:0;right:0;width:42px;display:grid;place-items:center;color:#65746f}
+.trip-country #countryList:not([hidden]){position:absolute;inset:calc(100% + 4px) 0 auto;z-index:4;background:white;color:#243c34;max-height:min(168px,34dvh);overflow-y:auto;overscroll-behavior:contain;border:1px solid #dce6e1;box-shadow:0 6px 20px #183d311c;border-radius:10px;padding:4px}
+.trip-country [role=option]{padding:10px 12px;line-height:20px;font-size:15px;border-radius:7px;cursor:pointer}
+.trip-country [aria-selected=true]{font-weight:650;color:#087648}
+.trip-country [role=option]:is(:hover,.active){background:#eaf6f1}
+.trip-country [aria-disabled=true]{color:#65746f;cursor:default}
+.trip-view:not(.on-plan) [data-form=booking] .btn{--action:var(--create)}
+@media(max-width:819px){
+ body.trip-view{padding-top:env(safe-area-inset-top,0px)}
+ .period-home .period-add{position:absolute}
+ .trip-view .trip-identity{min-width:0}
+ .trip-view .trip-identity h1{max-width:100%}
+}
+@media(max-width:640px) and (min-height:471px){
+ .travel-board .mapwrap{height:min(35dvh,max(90px,100dvh - 430px))}
+}
+@media(min-width:820px) and (max-height:540px) and (hover:hover) and (pointer:fine){
+ html body:is(.trip-view,.on-trip-index){
+  width:min(1701px,calc(100% - 12px));height:calc(100dvh - 10px);border-radius:14px;
+  box-shadow:0 4px 16px #33493d12,0 0 0 1px #e8edea
+ }
+}
+.week-notice{background:#edf7f3;color:#365748;font-size:.865rem;line-height:1.4;display:flex;align-items:center;justify-content:center;gap:18px;text-align:center;word-break:keep-all;flex:none;padding:6px 12px}
+.week-notice a{white-space:nowrap;color:#076c41;font-weight:680;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){
+ .week-notice{font-size:.81rem;gap:10px}
+ .week-notice~main .travel-board .mapwrap{height:min(33dvh,max(84px,100dvh - 452px))}
+}
+.on-trip-index:has(.week-notice) main{height:calc(100% - 34px)}
+@media(min-width:820px){.on-trip-index .week-notice{margin-left:var(--rail)}}

@@ -1,0 +1,241 @@
+/* Shared trip shell. Only the content below the controls scrolls. */
+:root:has(.trip-view){background:#fff}
+body.trip-view {
+  --board-rule:#e7ecf1;display:flex;flex-direction:column;overflow:hidden;
+  height:100vh;height:100dvh;min-height:0;padding-bottom:0;background:#fff;color:var(--type);
+}
+.trip-view .sitehead .bar{min-height:60px}
+.trip-view main {margin-top:8px;min-height:0;flex:1;display:flex;flex-direction:column;width:100%}
+.trip-view :is(.sitehead,.trip-heading,.panelhead,.day-strip,.addstop,#bottomnav){flex:none}
+.trip-view #bottomnav{position:static}
+.trip-view .foot{display:none}
+.trip-heading,.trip-actions,.trip-action,.trip-back{display:flex;align-items:center}
+.trip-heading{margin:0 0 8px;gap:9px;color:var(--type);background:white}
+.trip-back,.trip-action{flex:none;justify-content:center;min-height:36px;border-radius:11px}
+.trip-back{width:36px;margin-left:-9px}
+.trip-back:hover{background:#f1f5fa}
+.trip-identity{flex:1;display:flex;align-items:center;flex-wrap:wrap;gap:2px 13px;min-width:0}
+.trip-identity h1{font-size:1.1875rem;font-weight:625;letter-spacing:-.032em;overflow-wrap:anywhere;line-height:1.2}
+.trip-identity p{margin:0;font-size:.9375rem;letter-spacing:-.012em;line-height:1.45;color:#626d7c;white-space:nowrap;font-weight:400}
+.trip-actions{gap:8px;flex:none}
+.trip-action{padding:0 14px;gap:7px;background:#f1f5fa;color:#244467;font-size:.92rem;font-weight:520;letter-spacing:-.01em}
+.trip-action:hover{background:#e7eff9}
+.trip-date-short,.trip-action.compact-action{display:none}
+.booking-pane{display:flex;flex-direction:column;min-height:0;flex:1}
+.booking-categories{flex:none;display:flex;align-items:center;margin:0 0 12px;min-width:0}
+.booking-pane .filters{flex:0 1 auto;margin:0;gap:6px;min-height:40px}
+.booking-pane .pill{font-size:.9375rem;font-weight:550;min-height:38px;background:#f3f5f8;color:#525c6a}
+.booking-pane .pill.on{color:#fff;background:#2b323d;font-weight:620}
+.booking-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#dce1e8 transparent;padding:4px 5px 22px;margin-inline:-5px}
+.booking-pane .footnote{font-size:.875rem;color:#697485;text-align:center}
+.travel-board {
+  grid-template-columns:minmax(329px,.86fr) minmax(0,1.4fr);
+  flex:1;min-height:0;grid-template-rows:minmax(0,1fr);
+  margin-bottom:22px;border-color:var(--board-rule);border-radius:22px;
+  box-shadow:0 5px 30px #243d5b08;
+}
+.travel-board .itin {
+  align-self:stretch;display:flex;flex-direction:column;min-height:0;
+  padding:16px clamp(20px,2vw,30px);
+}
+.travel-board #stoplist {
+  flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;overflow-anchor:none;
+  scrollbar-width:thin;scrollbar-color:#d9e0e9 transparent;
+  padding-right:14px;margin-right:-14px;
+}
+.travel-board #stoplist:focus-visible {outline:2px solid var(--day-color);outline-offset:2px;border-radius:10px}
+.travel-board .stop:focus-visible,.travel-board .move-stop:focus-visible {outline-offset:-3px}
+/* Only the place list may shrink vertically. The date row never scrolls vertically. */
+.travel-board .itin > .daytabs{flex:none}
+.travel-board .daytabs {
+  gap:7px;margin:0 0 14px;padding:2px 1px 3px;position:relative;min-height:45px;
+  align-items:center;flex-wrap:nowrap;overflow:hidden;scrollbar-width:none
+}
+.travel-board .daytabs::-webkit-scrollbar{display:none}
+.travel-board .daytab {
+  flex:none;min-width:62px;min-height:40px;padding:8px 14px;display:block;
+  text-align:center;border:0;border-radius:28px;color:#5b6676;background:#f2f4f8;white-space:nowrap;
+  font-size:.945rem;letter-spacing:-.01em;
+}
+.travel-board .daytab b {font-weight:500}
+.travel-board .daytab:focus-visible {outline-offset:-3px}
+.travel-board .daytab small {display:none}
+.travel-board .daytab:hover {background:color-mix(in srgb,var(--day-color) 10%,white);color:var(--day-color)}
+.travel-board .daytab.on {background:var(--day-color);color:white}
+.travel-board .panelhead {margin-bottom:9px}
+.travel-board .day-date {display:flex;align-items:center;gap:11px;color:var(--hint);font-weight:400;font-size:.89rem}
+.travel-board .day-date time {font-weight:500;color:var(--day-color);font-size:1.1rem;letter-spacing:-.01em}
+.travel-board .day-date::before {content:'';height:1px;background:var(--board-rule);flex:1;order:1}
+.travel-board .itin {--time-col:3.05rem;--space:.84rem;--pin:1.68rem;--top:.88rem}
+.travel-board .stop {
+  display:grid;grid-template-columns:var(--time-col) var(--pin) minmax(0,1fr);gap:var(--space);
+  align-items:start;padding:var(--top) 0;letter-spacing:-.01em;line-height:var(--pin);border-radius:10px;
+}
+/* Adjacent row backgrounds meet at the row boundary, even when text wraps.
+   Draw the rail behind the pins, starting and ending at the terminal pin centres. */
+.travel-board .stop-row .stop::after{content:none}
+#stoplist > .stop-row:not(:only-child)::before {
+  content:"";position:absolute;pointer-events:none;top:0;bottom:0;
+  left:calc(var(--time-col) + var(--space) + var(--pin) / 2 - 1px);
+  width:2px;background:color-mix(in srgb,var(--day-color) 16%,white);
+}
+#stoplist > .stop-row:first-child:not(:only-child)::before{top:calc(var(--top) + var(--pin) / 2)}
+#stoplist > .stop-row:last-child:not(:only-child)::before{bottom:auto;height:calc(var(--top) + var(--pin) / 2)}
+.travel-board .stop time {
+  font-size:.94rem;letter-spacing:0;font-variant-numeric:tabular-nums;margin:0;
+  color:#455469;font-weight:400;text-align:left;overflow-wrap:anywhere;
+}
+.travel-board .num {grid-column:2;color:white;background:var(--day-color);width:var(--pin);height:var(--pin);font-weight:500}
+.travel-board .stop-name {min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+.travel-board .stop strong {font-size:1.08rem;font-weight:500;letter-spacing:-.01em}
+.travel-board .stop small {font-size:.875rem;color:#697486;line-height:1.4;margin-top:1px}
+.travel-board .stop.sel .num {background:var(--day-color);box-shadow:0 0 0 4px color-mix(in srgb,var(--day-color) 13%,white)}
+.travel-board .stop.sel strong,.travel-board .stop.sel time,.travel-board .stop:hover strong {color:var(--day-color)}
+.travel-board .addstop {margin-top:13px;border-radius:13px;padding:10px 16px;min-height:44px;justify-content:center;width:100%;font-size:1rem;font-weight:500;background:color-mix(in srgb,var(--day-color) 8%,white);color:var(--day-color)}
+.travel-board .addstop:hover {background:color-mix(in srgb,var(--day-color) 14%,white)}
+.travel-board #stoplist>.sub {padding:16px 0 5px}
+.travel-board .mapwrap { min-height:0; background:#f6f2e8 }
+.travel-board .mapcanvas { background:#f6f2e8 }
+.travel-board .maptools { top:16px; left:16px; right:16px; align-items:flex-start }
+.travel-board .maptools button { background:#fff; color:#343b4b; border:0; height:38px; padding:0 13px; font-weight:500; border-radius:22px; box-shadow:0 1px 4px #32404e30,0 4px 14px #3a485916 }
+.travel-board .mapcontrols { display:flex; flex-direction:column; gap:0; overflow:hidden; background:white; border-radius:21px; box-shadow:0 1px 4px #32404e30,0 4px 14px #3a485916; pointer-events:auto }
+.travel-board .mapcontrols button { justify-content:center; width:39px; height:39px; border-radius:0; padding:0; box-shadow:none }
+.travel-board .mapcontrols button+button { border-top:1px solid #e5e8eb }
+.travel-board .mapnumber { width:32px; height:32px; color:white; background:var(--day-color); border:1.5px solid #ffffffde; border-radius:50%; font:500 16px/1 var(--ui-font); box-shadow:0 1px 3px #30344640,0 3px 7px #30344627 }
+.travel-board .mapnumber.sel { background:var(--day-color); box-shadow:0 0 0 4px #fffc,0 3px 11px #282f4640; transform:scale(1.08) }
+.travel-board .leaflet-tooltip { background:#fff; color:#303846; border:0; border-radius:8px; box-shadow:0 2px 12px #25314526; padding:5px 9px; font-size:13px }
+.travel-board .maplabel { bottom:23px; left:15px; max-width:calc(100% - 30px); border:0; border-radius:20px; color:#414757; box-shadow:0 2px 8px #343a4630; font-size:13px; line-height:1.25 }
+.travel-board .maplabel[hidden] { display:none }
+.travel-board .leaflet-control-attribution { background:#ffffffdf; color:#495462; border-radius:4px 0 0 0 }
+.travel-board .leaflet-control-attribution a { color:#425b6a }
+@media (min-width:641px) and (max-width:860px) {
+  .travel-board {grid-template-columns:minmax(304px,45%) minmax(0,1fr)}
+  .travel-board .itin {padding:17px}
+  .travel-board .daytabs {gap:5px}
+  .travel-board .daytab {min-width:57px;padding:7px 11px}
+  .travel-board .itin {--space:.61rem}
+}
+@media (max-width:640px) {
+  .trip-view .sitehead{display:none}
+  .trip-view main{padding:0;margin-top:0}
+  .trip-heading{gap:4px;margin:0;padding:0 6px;min-height:45px;border-bottom:1px solid #ececee}
+  .trip-back,.trip-action,.trip-action.compact-action{display:flex;width:42px;height:44px;padding:0;margin:0;background:none;color:var(--type)}
+  .trip-action.wide-action,.trip-action span{display:none}
+  .trip-action[data-act^="new"] .ic{width:23px;height:23px}
+  .trip-identity{gap:2px 10px}
+  .trip-identity h1{font-size:1rem;line-height:1.3;font-weight:625;letter-spacing:-.035em}
+  .trip-identity p{color:#626974;font-size:.875rem;letter-spacing:-.018em}
+  .trip-date-long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .trip-date-short{display:inline}
+  .booking-pane{padding:0 16px}
+  .booking-categories{margin:10px 0 6px}
+  .booking-pane .filters{min-height:36px}
+  .booking-pane .pill{font-size:.89rem;min-height:36px}
+  .booking-scroll{padding-bottom:15px}
+  .travel-board { margin-bottom:0; border:0; border-radius:0; box-shadow:none; overflow:hidden; min-height:0; background:#f6f2e8 }
+  .travel-board .mapwrap { flex:none; height:min(37dvh,420px,max(96px,100dvh - 401px)); min-height:0; max-height:none; border:0 }
+  .travel-board .itin { position:relative; flex:1; z-index:1; width:100%; margin-top:-13px; background:#fff; border-radius:22px 22px 0 0; padding:14px clamp(15px,5vw,23px) 12px; box-shadow:0 -3px 12px #2434400a }
+  .travel-board .daytabs { gap:7px; padding:2px 1px 3px; margin-bottom:10px }
+  .travel-board .daytab { min-width:62px; min-height:40px; padding:8px 15px }
+  .travel-board .panelhead { margin-bottom:6px }
+  .travel-board .itin {--top:.70rem;--space:.7rem}
+  .travel-board .maptools { top:13px; left:13px; right:13px }
+  .travel-board .maplabel { bottom:32px; left:12px; padding:7px 10px }
+  .travel-board .leaflet-bottom.leaflet-right { bottom:14px }
+}
+@media(max-height:580px){
+  .trip-view .sitehead .bar{min-height:48px}
+  .trip-heading{margin-bottom:0}
+  .trip-view main{margin-top:0}
+  .travel-board{margin-bottom:0}
+  .travel-board .itin{padding-block:8px;--top:.48rem}
+  .travel-board .daytabs,.travel-board .panelhead{margin-bottom:2px}
+  .travel-board .addstop{min-height:36px;margin-top:4px;padding-block:5px}
+  .travel-board .maptools{top:8px;left:8px;right:8px}
+  .travel-board .maplabel{bottom:22px}
+}
+@media(max-width:640px) and (max-height:470px){
+  .on-plan .travel-board{display:grid;grid-template-columns:minmax(235px,55%) minmax(0,1fr)}
+  .travel-board .mapwrap{height:auto}
+  .travel-board .itin{margin-top:0;padding-inline:15px;padding-right:16px;--space:.4rem;--time-col:2.7rem}
+  .travel-board .maplabel{max-width:calc(100% - 20px);left:10px}
+}
+@media(max-width:411px){.trip-identity .trip-year{display:none}}
+@media(max-width:359px){.trip-identity .weekday{display:none}}
+
+.stop-row {display:flex;align-items:stretch;position:relative;background:#fff;border-radius:12px}
+.stop-row .stop {min-width:0;flex:1;user-select:none;-webkit-user-select:none}
+.move-stop {
+  flex:none;display:grid;place-items:center;width:44px;margin-right:-10px;
+  color:#8a98aa;cursor:grab;border-radius:10px;touch-action:none;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+.move-stop .ic {pointer-events:none;stroke-width:1.9}
+.move-stop:focus-visible,.move-stop:hover,.drag-card .move-stop {color:var(--day-color)}
+#stoplist.sorting {touch-action:none;cursor:grabbing}
+.sorting .stop-row {pointer-events:none}
+.sorting .drop-space {background:color-mix(in srgb,var(--day-color) 7%,white);outline:1px dashed color-mix(in srgb,var(--day-color) 32%,white);outline-offset:-2px}
+.drop-space>* {visibility:hidden}
+.stop-row.drag-card {position:fixed;z-index:1500;pointer-events:none;box-shadow:0 6px 25px #1d30441e,0 1px 6px #18244010;padding-inline:9px;will-change:transform}
+.order-actions {display:flex;gap:10px;margin:18px 0 0}
+.order-actions button {flex:1;background:#eff4fb}
+@media(max-width:359px) {
+  .travel-board .itin {--space:.5rem;--time-col:2.8rem;--pin:1.5rem}
+  .travel-board .stop strong {font-size:1rem}
+  .travel-board .stop time {font-size:.875rem}
+}
+
+/* Longer reservation categories stay on one line. */
+.booking-pane .filters{min-width:0;max-width:100%;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#dce1e8 transparent}
+.booking-pane .filters .pill{flex:none}
+.booking-pane .filters button:focus-visible{outline-offset:-3px}
+.booking-pane .ticket-visit{border-top:3px solid color-mix(in srgb,var(--fg) 70%,white)}
+.ticket-visit .icondisc{color:var(--fg);background:var(--pale)}
+.ticket-visit .ticketfoot{flex-wrap:wrap;overflow-wrap:anywhere;gap:6px 12px}
+.ticketshow,.ts-pass.ts-show{--fg:#7951a1;--pale:#f2ebfa;--dark:#503071;--lit:#ddc9fc;--subtle:#6c5083}
+.ticketdining,.ts-pass.ts-dining{--fg:#b74852;--pale:#ffebea;--dark:#802832;--lit:#ffbcba;--subtle:#91434b}
+.ticketentry,.ts-pass.ts-entry{--fg:#926221;--pale:#fdf3d7;--dark:#6a460d;--lit:#f9d889;--subtle:#815b27}
+.tickettour,.ts-pass.ts-tour{--fg:#187084;--pale:#dff4f8;--dark:#114e5c;--lit:#9cdeeb;--subtle:#316977}
+.ticketother,.ts-pass.ts-other{--fg:#52617c;--pale:#eaf0f6;--dark:#303f57;--lit:#c1cde2;--subtle:#4e5d71}
+@media(max-width:640px){
+ .booking-pane .filters{scrollbar-width:none;gap:5px}
+ .booking-pane .pill{padding-inline:11px}
+}
+
+@media(max-width:700px){
+ .booking-categories .filters{gap:5px;flex:1;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .booking-categories .paged .pill{flex-basis:calc((100% + 5px)/var(--slots) - 5px);padding:0;font-size:.86rem;letter-spacing:-.035em;scroll-snap-align:start;white-space:nowrap}
+}
+
+/* Only creation controls in the collection and reservation views use the home accent. */
+.trip-view:not(.on-plan){--create:#07864e;--create-hover:#067441}
+.trip-view:not(.on-plan) :is(.trip-action[data-act^="new"],.write-memo,.modal-actions [data-act="newplace"],.modal-actions [data-act="newnote"]){
+ background:var(--create);color:white;font-weight:620;border-radius:24px
+}
+.trip-view:not(.on-plan) .write-memo{padding:0 13px;margin-top:3px}
+.trip-view:not(.on-plan) :is(.trip-action[data-act^="new"],.write-memo,.modal-actions [data-act="newplace"],.modal-actions [data-act="newnote"]):hover{
+ background:var(--create-hover);color:white
+}
+.trip-view:not(.on-plan) .editor:is([data-form="booking"],[data-form="note"],[data-form="place"]):is([data-id=""],:not([data-id])) .btn:not([type="button"]){background:var(--create);color:#fff;font-weight:620}
+@media(max-width:640px){
+ .trip-view:not(.on-plan) .trip-actions .trip-action[data-act^="new"]{position:relative;background:transparent}
+ .trip-view:not(.on-plan) .trip-actions .trip-action[data-act^="new"] .ic{background:var(--create);border-radius:50%;height:31px;width:31px;padding:5px;stroke-width:2.3}
+ .trip-view:not(.on-plan) .trip-actions .trip-action[data-act^="new"]:active .ic{background:var(--create-hover)}
+}
+
+/* Only page the day selector when all days do not fit. */
+.day-strip{display:flex;align-items:center;min-width:0;min-height:45px;flex:none;gap:3px;margin-bottom:14px}
+.travel-board .day-strip .daytabs{flex:1;min-width:0;margin:0;overscroll-behavior-x:contain}
+.day-step:not([hidden]){display:grid;place-items:center;flex:none;width:28px;height:40px;color:#586473;border-radius:20px}
+.day-step:disabled{color:#cad1d9;cursor:default}
+.day-step:enabled:hover{background:#f2f5f7}
+.day-strip .daytabs.paged{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding-inline:0}
+.travel-board .daytabs.paged .daytab{scroll-snap-align:start;min-width:0;flex:0 0 var(--day-slot);padding-inline:0}
+@media(max-width:640px){.day-strip{margin-bottom:10px}}
+@media(max-height:580px){.day-strip{margin-bottom:2px}}
+
+/* Saved places and bookings share one baseline for creation controls. */
+.trip-view:not(.on-plan) .trip-heading .trip-actions{position:relative;top:5px}
+@media(max-width:640px){
+ .trip-view:not(.on-plan) .trip-heading .trip-actions{top:2px}
+}

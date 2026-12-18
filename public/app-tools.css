@@ -1,0 +1,73 @@
+/* Trip controls are siblings of the travel link so touch and keyboard actions are distinct. */
+.trip-line,.featured-line{position:relative}
+.period-year .trip-line .period-row{padding-right:37px}
+.trip-more{display:grid;place-items:center;position:absolute;right:-6px;top:calc(50% - 20px);width:40px;height:40px;color:#717f7b;border-radius:50%;z-index:1}
+.trip-more:hover,.trip-more:focus-visible{background:#e8f3ed;color:#076843}
+.featured-line>.trip-more{top:auto;right:22px;bottom:13px;color:#42675c}
+.featured-line+.period-year{margin-top:20px}
+.on-trip-index .b-rail .rail-sync{margin:7px 0 12px;display:flex;align-items:center;gap:10px;text-align:left;padding:9px 10px;border-radius:11px;color:#467060;font-size:14px;font-weight:520}
+.on-trip-index .b-rail .rail-sync:hover{background:#e6efea}
+.rail-sync span,.app-row span{flex:1}
+#modalBody .app-row,#syncTools .sync-summary>div,.confirm-row,.trash-entry,.trash-entry>div:not(.managed-trip),.restore-btn{display:flex;align-items:center}
+#modalBody .app-row{background:transparent;gap:12px;width:100%;min-height:53px;border-radius:12px;padding:0 11px;text-align:left;font-size:16px;font-weight:550;color:#243c34}
+#modalBody .app-row svg:first-child{color:#508375}
+#modalBody .app-row svg:last-child{color:#8f9a96}
+#modalBody .app-row:hover{background:#f3f7f5}
+#modalBody .app-row.danger-text,#modalBody .app-row.danger-text svg:first-child,.purge-btn{color:#b13e39}
+#modalBody .app-row.danger-text:hover,.purge-btn:hover{background:#fef4f3}
+.sync-summary,.managed-trip{padding:16px;border-radius:16px;background:#eff8f4;margin-bottom:12px}
+#syncTools .sync-summary>div{color:#087449;gap:8px}
+#syncTools .sync-summary b{font-size:16px;font-weight:660}
+.sync-summary button{margin-left:auto;min-height:30px;font-size:13px;padding:3px 9px;background:white;border-radius:9px;font-weight:580}
+.sync-summary p,.install-help p,.small-note{font-size:14px;line-height:1.6;margin:6px 0 0;color:#53655e;word-break:keep-all;overflow-wrap:anywhere}
+.install-help p{font-size:15px;margin:0}
+.install-help h3{font-size:16px;color:#156542;margin:17px 0 4px}
+.install-help .hint{margin-top:15px;font-size:14px;padding:13px 16px;border-radius:13px;background:#f3f6f5}
+.managed-trip b,.managed-trip small{display:block;overflow-wrap:anywhere}
+.managed-trip b{font-size:18px;color:#15382c;font-weight:650}
+.managed-trip small{font-size:14px;margin-top:5px;color:#52655f}
+.confirm-row{gap:9px;margin-top:20px}
+.confirm-row>button{flex:1;justify-content:center}
+#modalBody .confirm-row .danger{background:#b83e36;color:white}
+#modalBody .confirm-row .danger:hover{background:#9d2e29}
+#modalBody :is([data-act=dlxlsx],[data-act=pickfile]){background:#07864e;color:white}
+#modalBody :is([data-act=dlxlsx],[data-act=dlhtml],[data-act=pickfile]){width:100%;justify-content:center;min-height:45px}
+.trash-entry{gap:8px;padding:10px 0;border-bottom:1px solid #e5eee8;flex-wrap:wrap}
+.trash-entry:last-child{border:0}
+.trash-entry .managed-trip{min-width:150px;padding:0;margin:0;flex:1}
+.trash-entry .managed-trip b{font-size:16px}
+.trash-entry .managed-trip small{font-size:13px}
+.trash-entry>div:not(.managed-trip){margin-left:auto;gap:4px}
+.trash-entry button{font-size:14px;border-radius:9px;padding:9px;font-weight:560}
+.restore-btn{gap:4px;background:#eaf6f0;color:#097747}
+body:is([data-sync=offline],[data-sync=login],[data-sync=invalid],[data-sync=memory],[data-sync=size]) :is(.rail-sync,.sitehead .info){color:#b66914}
+@media(max-width:819px){
+ .featured-line>.trip-more{top:12px;bottom:auto;right:13px}
+ .featured-line .featured-status{padding-right:28px}
+ .period-year .trip-line .period-row{padding-right:27px}
+ .trip-line .trip-more{right:-11px;width:36px}
+ .period-year .trip-line .period-status{font-size:.84rem}
+}
+@media(max-width:370px){.period-year .trip-line .period-row{padding-right:23px}}
+
+.family-tag,.family-status{font-size:.8rem;color:#0a754e;font-weight:620;white-space:nowrap}
+.family-tag{display:inline-flex;gap:4px;align-items:center;vertical-align:middle;margin-left:10px;line-height:1.4}
+.family-note,.guest-backup{margin:8px 10px;padding:12px;border-radius:10px;background:#f3f7f5}
+.guest-backup{margin-top:0;font-size:.82rem}
+.family-panel{overflow-wrap:anywhere;word-break:keep-all}
+.family-panel .bodytext{color:#31473d}
+.family-address{display:flex;align-items:center;gap:10px;background:#eff8f4;color:#086c47;font-size:1rem;font-weight:630;line-height:1.45;padding:14px 16px;border-radius:14px}
+.family-address .ic{flex:none}
+.family-panel .managed-trip{padding:0;background:none;margin-bottom:16px}
+.family-panel .btn:not(.danger){background:#07864e;color:#fff}
+.family-panel .btn:not(.danger):hover{background:#066f40}
+.family-panel button:disabled{cursor:wait;opacity:.6}
+#familyLinkForm{margin-top:20px;gap:12px}
+#familyLinkForm p{margin:0}
+#familyEmail{font-size:1rem;min-width:0}
+#familyEmail:focus-visible{outline-color:#07864e}
+#familyError{margin:12px 0 0;color:#a33533;font-size:.9rem;line-height:1.5}
+#syncTools #offlineStatus{display:flex;align-items:center;gap:7px;font-size:.84rem;font-weight:530;line-height:1.4;margin-top:12px;color:#53655e}
+#syncTools #offlineStatus::before{content:"";width:7px;height:7px;background:#94a49d;flex:none;border-radius:50%}
+#syncTools #offlineStatus[data-ready=true]{color:#086d47}
+#syncTools #offlineStatus[data-ready=true]::before{background:#0c9965}

@@ -1,0 +1,16 @@
+
+#accountGate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:auto;padding:18px;background:linear-gradient(158deg,#f5fbf7,white 70%);color:#1b3128;font-family:SUIT,system-ui,sans-serif}
+.gate-card{width:min(100%,420px);padding:48px 26px 41px;border:1px solid #e2eee7;box-shadow:0 14px 54px #183c2a0d;border-radius:28px;text-align:center;background:#fff}
+.gate-card img{display:block;width:134px;height:auto;margin:auto}
+.gate-card h1,.new-start h2{font-size:1.35rem;font-weight:750;letter-spacing:-.045em;margin:32px 0 9px;word-break:keep-all}
+.gate-card p,.new-start p{color:#50685c;font-size:.966rem;line-height:1.65;margin:0;word-break:keep-all}
+.gate-card button:not([hidden]),.new-start button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 23px;border-radius:30px;border:1px solid #ccd6d0;color:#223329;font-weight:600;margin-top:26px;font-size:.975rem}
+.gate-card button:hover,.new-start button:hover{background:#eff9f3}
+.gate-card [hidden]{display:none!important}
+.google-account{margin-top:14px;padding:14px 4px 0;display:flex;align-items:center;gap:14px;justify-content:space-between;border-top:1px solid #e7ece9;color:#526459;font-size:.9rem}
+.google-account span{overflow-wrap:anywhere}
+.google-account button{flex-shrink:0;color:#076e42;font-weight:680;padding:8px 4px}
+.new-start{text-align:center;padding:clamp(20px,9vh,105px) 14px 30px}
+.new-start h2{margin:6px 0 12px}
+.new-start button{font-size:.935rem;color:#087348;border-color:#c3dfd0}
+@media(max-width:480px){.gate-card{padding:38px 16px 36px}.gate-card h1,.new-start h2{font-size:1.18rem}}

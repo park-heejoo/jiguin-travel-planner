@@ -1,0 +1,126 @@
+/* This sheet is only attached to the isolated mobile preview. */
+body.on-trip-index{
+ --edge:clamp(17px,6.65vw,38px);
+ --rose:#e75d50;--ink:#22272d;--soft:#68717c;
+ background:white;color:var(--ink);--dock:calc(78px + env(safe-area-inset-bottom));
+}
+.on-trip-index main{
+ height:calc(100svh - var(--dock));height:calc(100dvh - var(--dock));overflow-y:auto;
+ scrollbar-width:thin;scrollbar-color:#e5e8ed transparent;
+ padding:calc(28px + env(safe-area-inset-top)) var(--edge) 23px;margin:0;
+}
+body.on-trip-index::after{
+ content:"";display:block;pointer-events:none;position:fixed;left:0;right:0;bottom:var(--dock);height:16px;
+ background:linear-gradient(transparent,#fff);z-index:2;
+}
+.period-home{font:450 1rem/1.42 var(--ui-font);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.period-home [hidden]{display:none!important}
+.period-home button{color:inherit;touch-action:manipulation}
+.period-home :is(input,select,button):focus-visible{outline-color:#ed786d}
+.period-top,.period-tabs,.period-group,#periodField{display:flex;align-items:center}
+.period-top{min-height:52px;margin-right:-10px}
+.period-top h1{
+ flex:1;font-size:clamp(1.82rem,8.12vw,2.15rem);font-weight:750;line-height:1.25;letter-spacing:-.045em;
+}
+.period-top button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.period-top svg{stroke-width:2.05}
+#periodField{margin:12px 0 0;gap:9px;padding:0 14px;background:#f4f6f8;border-radius:15px;color:var(--soft)}
+#periodField input{min-width:0;flex:1;background:none;border:0;height:46px;color:var(--ink);outline:0}
+#periodField:focus-within{box-shadow:0 0 0 1.5px #f8b7af}
+#periodField button{font-weight:550;font-size:.93rem;min-height:44px}
+.period-tabs{gap:23px;margin-top:17px;border-bottom:1px solid #e7eaef}
+.period-tabs button{display:inline-flex;align-items:center;gap:5px;min-height:43px;position:relative;font-size:1.08rem;color:#7d8691;font-weight:520;letter-spacing:-.025em}
+.period-tabs button[aria-pressed=true]{font-weight:680;color:var(--ink)}
+.period-tabs button[aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:currentColor;border-radius:2px}
+.period-tabs span{font-weight:600;font-size:.98rem;color:var(--rose)}
+.period-tabs [aria-pressed=false] span{display:none}
+#periodResults{margin-top:22px;font-weight:600}
+.period-group{gap:14px;margin:0;min-height:44px;color:#6d7580;font-size:.95rem;letter-spacing:.005em;font-weight:520}
+.period-group h2{font:680 .96rem var(--ui-font);margin:0}
+.period-group b{font-size:.96rem;letter-spacing:-.018em;font-weight:680;color:#da5b50}
+.period-group i{flex:1;height:1px;background:#edf0f3}
+.period-sort{display:inline-flex;align-items:center;position:relative;letter-spacing:-.018em;color:#67717e}
+.period-sort select{field-sizing:content;text-align:right;cursor:pointer;min-height:44px;appearance:none;-webkit-appearance:none;background:none;color:inherit;border:0;padding:0 21px 0 1px;font-size:.875rem}
+.period-sort svg{position:absolute;right:0;pointer-events:none}
+.period-feature,.period-year{margin:12px 0 0;padding:0}
+.period-feature+.period-year{margin-top:20px}
+.period-home ul{margin:0;padding:0;list-style:none}
+.period-row{
+ --slot:clamp(46px,12.65vw,63px);--title-line:1.5rem;
+ display:grid;width:100%;position:relative;min-height:82px;align-content:center;
+ grid-template-columns:var(--slot) clamp(34px,11.5vw,50px) minmax(0,1fr) auto;
+ grid-template-rows:auto auto;row-gap:4px;
+ grid-template-areas:"start marker name status" "end marker meta meta";
+ padding:14px 0;text-align:left;
+}
+.period-row.is-next{--title-line:1.87rem;min-height:84px}
+.period-row time{text-align:right;white-space:nowrap;letter-spacing:-.02em}
+.period-start{grid-area:start;font-size:1.125rem;line-height:var(--title-line);font-weight:520}
+.is-next .period-start{color:var(--rose);font-size:1.315rem;font-weight:600}
+.period-end{grid-area:end;font-size:.94rem;line-height:1.32rem;color:var(--soft)}
+.period-row.spans-year{--slot:4.3rem}
+.spans-year .period-end{font-size:.855rem}
+.period-link{
+ grid-area:marker;display:block;position:relative;justify-self:center;align-self:stretch;width:2px;
+ margin-top:calc(var(--title-line) / 2);margin-bottom:.66rem;
+ background:color-mix(in srgb,var(--mark) 75%,white);
+}
+.period-link::before,.period-link::after{content:"";box-sizing:border-box;position:absolute;left:50%;translate:-50% -50%;border-radius:100%}
+.period-link::before{top:0;width:9px;height:9px;background:var(--mark)}
+.period-link::after{top:100%;width:8px;height:8px;background:white;border:2px solid var(--mark)}
+.is-next .period-link::before{width:11px;height:11px}
+.is-next .period-link::after{width:9px;height:9px}
+.is-day .period-link{background:none}
+.is-day .period-link::after{display:none}
+.period-name{
+ grid-area:name;min-width:0;font-size:clamp(1.03rem,4.72vw,1.22rem);font-weight:600;
+ line-height:var(--title-line);letter-spacing:-.03em;overflow-wrap:anywhere;word-break:keep-all;text-wrap:pretty;
+}
+.is-next .period-name{font-size:clamp(1.26rem,5.96vw,1.54rem);font-weight:680}
+.period-meta{grid-area:meta;line-height:1.32rem;font-size:.925rem;color:var(--soft);word-break:keep-all;overflow-wrap:anywhere}
+.period-status{
+ grid-area:status;white-space:nowrap;align-self:start;line-height:var(--title-line);margin-left:8px;
+ font-size:.91rem;font-weight:520;color:#707986
+}
+.is-next .period-status{
+ color:#c94e40;background:#ffedea;margin-top:1px;line-height:1.8rem;
+ border-radius:30px;padding:0 11px;min-width:52px;text-align:center;font-size:.95rem;font-weight:680;
+}
+.period-empty{padding:70px 8px;text-align:center;color:var(--soft)}
+.period-home .period-add{
+ width:53px;height:53px;display:grid;place-items:center;border-radius:50%;
+ position:fixed;z-index:10;right:calc(var(--edge) + 2px);bottom:calc(18px + env(safe-area-inset-bottom));
+ background:#ed685c;color:white;box-shadow:0 3px 8px #ca4a3b30;
+}
+.period-add .ic{width:28px;height:28px;stroke-width:1.85}
+@media(max-width:819px){
+ .period-home .period-add{width:47px;height:47px}
+ .period-home .period-add::after{content:"";position:absolute;inset:-3px;border-radius:50%}
+}
+.period-menu{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:18px}
+.period-menu .plain{display:flex;align-items:center;gap:8px;min-height:44px}
+@media(hover:hover){
+ .period-top button:hover{background:#f5f6f8}
+ .period-row:hover .period-name,.period-sort:hover,.period-tabs button:hover{color:#cf5147}
+ .period-home .period-add:hover{background:#db5e50}
+}
+@media(prefers-reduced-motion:no-preference){
+ .period-row,.period-home .period-add{transition:transform .18s}
+ .period-home .period-add:active{transform:scale(.92)}
+ .period-row:active{transform:scale(.99)}
+}
+@media(max-width:370px){
+ body.on-trip-index{--edge:clamp(14px,5.2vw,19px)}
+ .period-row{--slot:44px;grid-template-columns:var(--slot) 31px minmax(0,1fr) auto}
+ .period-start{font-size:1.025rem}
+ .is-next .period-start{font-size:1.12rem}
+ .period-meta,.period-end{font-size:.88rem}
+ .period-status{font-size:.86rem;margin-left:5px}
+ .is-next .period-status{font-size:.86rem;padding-inline:8px;min-width:44px}
+ .period-group{gap:10px}
+}
+@media(max-width:314px){
+ .period-row{grid-template-areas:"start marker name name" "end marker meta meta" ". . status status"}
+ .period-status{justify-self:start;margin:0}
+}
+

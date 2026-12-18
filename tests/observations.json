@@ -1,0 +1,17 @@
+{
+  "external": {
+    "lat": 32.8823,
+    "lng": 138.03862
+  },
+  "direct": {
+    "lat": 32.8823535,
+    "lng": 138.0386189,
+    "approximate": true
+  },
+  "observedDirectSteps": [
+    "short-head",
+    "id"
+  ],
+  "observedStop": "challenge",
+  "description": "Synthetic fixture for an exact result and an unconfirmed location."
+}
