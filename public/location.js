@@ -147,7 +147,7 @@ function cleanShareURL(input){
  if(jiguinAmap.looksLike(input))return jiguinAmap.parse(input)||{provider:'amap',invalid:true};
  const map=mapsLink(input);
  if(!map)return '';
- if(map.pin)return jiguinDatum.review(map.pin)||'';
+ if(map.pin)return '';
  if(map.short)return map.short;
  if(map.id)return 'https://www.google.com/maps/place/data=!1s'+map.id;
  if(map.center)return {local:map.center};
@@ -161,7 +161,6 @@ function shareNote(value){
   if(source.invalid)return '고덕지도에서 장소 한 곳의 공유 링크를 복사해 주세요.';
   return source.short?'찾기 또는 저장을 누르면 고덕지도 단축 링크만 설정된 변환 서버로 보내요.':'고덕지도 링크에 담긴 위치를 사용할 수 있어요.';
  }
- if(source.alternative||source.googleRaw)return '좌표계가 불확실해요. 찾기를 눌러 지도에서 비교해 주세요.';
  if(source.local)return '지도 중심만 있는 링크예요. 위치를 확인하고 사용해 주세요.';
  if(source.label)return '좌표가 없는 링크예요. 장소명으로 검색할 수 있어요.';
  const what=source?.startsWith?.('https://www.google.com/')?'장소 ID':'단축 링크';
@@ -222,7 +221,6 @@ async function getAmapPin(link,signal){
 }
 async function getSharedPin(link,signal){
  if(link.provider==='amap')return getAmapPin(link,signal);
- if(link.googleRaw)return link;
  if(link.local)return {xy:link.local,approximate:true};
  if(link.label)return namedLookup(link.label);
  if(!navigator.onLine)throw Error('offline');
@@ -245,15 +243,11 @@ async function getSharedPin(link,signal){
  const source=res.headers.get('x-pin-source');
  const verified=['marker','coordinate','destination','id-lookup','page-preload'].includes(source);
  const placeId=typeof obj.placeId==='string'&&/^ChIJ[\w-]{15,100}$/.test(obj.placeId)?obj.placeId:'';
- const raw=Array.isArray(obj.googleRaw)&&obj.googleRaw.length===2&&hasPoint({xy:obj.googleRaw})?obj.googleRaw:null;
- // An S2 cell center is only a suggestion. Keep both map options available
- // on the mainland and always require confirmation, even on a stopped lookup.
+ const raw=Array.isArray(obj.googleRaw)&&obj.googleRaw.length===2&&hasPoint({xy:obj.googleRaw})&&(obj.googleRaw[0]!==0||obj.googleRaw[1]!==0)?obj.googleRaw:null;
+ // Google links keep the original coordinate without datum correction or review toggles.
+ const finalXY=raw||xy;
  const estimatedCell=directPins&&obj.approximate===true&&/^cell-/.test(source||'')&&!obj.converted&&!raw;
- if(obj.datum==='review'||((estimatedCell||!directPins)&&typeof jiguinDatum!=='undefined'&&jiguinDatum.region(xy)!=='outside')){
-   const review=jiguinDatum.review(xy);
-   if(review)return {...review,placeId,...(estimatedCell?{notice:notice||'장소 확인 불가',estimatedCell:true,googleRaw:null}:{})};
- }
- return {xy:xy.map(x=>+x.toFixed(7)),notice,placeId,googleRaw:raw,approximate:obj.approximate===true||!!stop||(directPins&&!verified)};
+ return {xy:finalXY.map(x=>+x.toFixed(7)),notice:estimatedCell?(notice||'장소 확인 불가'):notice,placeId,googleRaw:raw,approximate:obj.approximate===true||!!stop||(directPins&&!verified)};
 }
 function pinProblem(err){
  if(err.notice)return err.notice;
@@ -371,7 +365,7 @@ function readPosition(input){
  if(globalThis.jiguinAmap?.looksLike(input))return null;
  let text=String(input||'').normalize('NFKC').trim().replace(/\u2212/g,'-');
  const parsed=jiguinMapInput.parse(text);
- if(parsed)return parsed.url&&parsed.pin&&jiguinDatum.region(parsed.pin)!=='outside'?null:parsed.pin||null;
+ if(parsed)return parsed.pin||null;
  // An invalid Google link must never fall through to another provider's parser.
  if(/(?:^|[./\s])(?:google\.[a-z.]+|goo\.gl)\//i.test(text)||(text.match(/https?:\/\//ig)||[]).length>1)return null;
  if(/^https?:/i.test(text)&&/\/maps\/(?:dir|d|lists?)\//i.test(text))return null;
