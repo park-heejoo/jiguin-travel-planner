@@ -28,11 +28,10 @@ for(const [name,xy] of Object.entries({Beijing:[39.9042,116.4074],Shanghai:[31.2
   assert.equal(cleanShareURL(xy.join(',')),'');
  });
 }
-test('mainland long pin requires review and gives both choices',()=>{
+test('mainland long pin keeps original Google coordinates without review',()=>{
  const url='https://www.google.com/maps/place/Shop/data=!3d'+raw[0]+'!4d'+raw[1];
- assert.equal(readPosition(url),null);
- assert.deepEqual(cleanShareURL(url).xy,raw);
- assert.deepEqual(cleanShareURL(url).alternative,wgs);
+ assert.deepEqual(readPosition(url),raw);
+ assert.equal(cleanShareURL(url),'');
  assert.deepEqual(readPosition(wgs.join(',')),wgs);
 });
 test('open by ID and original coordinates, ignore untrusted reference',()=>{
