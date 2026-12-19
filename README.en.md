@@ -59,7 +59,7 @@ To invite one family member, register their Google email under **앱 설정 → 
 ## Offline use and location privacy
 
 - Open the hosted app while connected. Use **앱 설정 → 앱 설치** to install where supported. Check **동기화 완료** and **오프라인 사용 준비 완료** in the installed app before leaving. Edit offline and reconnect to sync. Review any conflict copies.
-- Map tiles, location searches, online flight lookups and short-link resolution require connectivity. A Google Maps or AMap link can reveal the place to the resolver and map provider. Check suggested pins, especially near borders and in mainland China. A numeric GPS coordinate is kept as entered.
+- Map tiles, location searches, online flight lookups and short-link resolution require connectivity. A Google Maps or AMap link can reveal the place to the resolver and map provider. Google Maps links keep their original coordinates without datum correction or comparison toggles. For **mainland China**, use **AMap** links so GCJ-02 coordinates are converted to WGS-84 (Hong Kong, Macau, and Taiwan can use Google Maps links directly). Check suggested pins, especially near borders or when AMap shows a comparison toggle. A numeric GPS coordinate is kept as entered.
 - Photon is the default address search provider. Optional Geoapify credentials stay in the browser. An optional public flight data key is stored in the local browser or the signed-in user's Firestore document, depending on the mode.
 
 ## Development
