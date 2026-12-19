@@ -1,7 +1,7 @@
 // Precache a versioned, closed list of public app files. Never intercept
 // authentication, user data, flight APIs or arbitrary third-party requests.
 const prefix='jiguin-shell-';
-const name=prefix+'4656350e2fb611b0';
+const name=prefix+'a63b74f8aa9c3ba9';
 const gate='/firebase-gate.js?v=5bab52d55094';
 const files=new Set([
   "/",
@@ -38,7 +38,7 @@ const files=new Set([
   "/frame.css?v=662849c709c1",
   "/icons.js?v=23f908f507db",
   "/jiguin-xlsx.js?v=70d69df3fba8",
-  "/location.js?v=f5e50583d1f5",
+  "/location.js?v=735a13fc4e26",
   "/mainland.js?v=14cfa216b9e4",
   "/manifest.webmanifest",
   "/map-style.js?v=41797022d854",
