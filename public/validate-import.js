@@ -56,7 +56,7 @@ function validateImport(v) {
   const bookingIds = new Set();
   const dayIndex = i => Number.isInteger(i) && i >= 0 && i < v.days.length;
   for (const b of v.bookings) {
-    fields(b, ['point'], ['to','subfrom','subto','seat','info','flightNumber','placeFrom','placeTo','fromPinName','toPinName','fromAddress','toAddress']);
+    fields(b, ['point'], ['city','to','subfrom','subto','seat','info','flightNumber','placeFrom','placeTo','fromPinName','toPinName','fromAddress','toAddress']);
     for (const ref of [b.placeFrom,b.placeTo]) if (ref) check(key(ref));
     for (const [lat,lon] of [[b.fromLat,b.fromLon],[b.toLat,b.toLon]]) {
       if (lat != null || lon != null) check(Number.isFinite(lat) && Math.abs(lat)<=85.051129 &&
