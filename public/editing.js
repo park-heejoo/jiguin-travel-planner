@@ -176,7 +176,7 @@ function bookingDetail(id){
   const chip=(ic,text)=>`<span>${icon(ic,15)}${esc(text)}</span>`;
   const dates=date(t,b.day,true)+((stay||transit)&&checkOut!==b.day?' – '+date(t,checkOut,true):'');
   const duration=stay&&checkOut>b.day?(checkOut-b.day)+'박':(b.day+1)+'일차';
-  const subtitle=transit?b.to:b.subfrom;
+  const subtitle=transit?b.to:(visit?[b.city,b.subfrom].filter(Boolean).join(' · '):b.subfrom);
   const heading=`<header class="bd-heading">
     <div class="bd-title"><div><h3>${esc(b.from)}</h3>${subtitle?'<p>'+esc(subtitle)+'</p>':''}</div>${ticketArt(b.kind)}</div>
     <div class="bd-chips">${chip('CalendarDays',dates)}${chip(stay?'Bed':'CalendarClock',duration)}${b.example?'<span>예약 예시</span>':''}</div>
