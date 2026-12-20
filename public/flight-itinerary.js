@@ -104,7 +104,7 @@ const flightItinerary=(()=>{
        return {day:a.day,time:a.time,role,p,airport:a};
      });
    }
-   const stay=b.kind==='stay',rail=b.kind==='rail';
+   const stay=b.kind==='stay',rail=b.kind==='rail',visit=!!VISIT_TYPES[b.kind];
    const [label,ic]=KIND[b.kind];
    const category=({stay:'숙소',rail:'교통',dining:'음식점',entry:'관광지',tour:'관광지',show:'관광지'})[b.kind]||'기타';
    const target=last=>{
@@ -117,8 +117,10 @@ const flightItinerary=(()=>{
      const coords=to?[b.toLat,b.toLon]:[b.fromLat,b.fromLon];
      const xy=saved?.xy||coords;
      const caption=to?b.toPinName:b.fromPinName;
-     const p={name,ic,category,tag,city:(rail?'':b.subfrom)||saved?.city||
-       (typeof caption==='string'&&caption!==name?caption:'')};
+     const city=(rail?'':visit?b.city:b.subfrom)||saved?.city||
+       (b.kind==='dining'?b.subfrom:'')||
+       (typeof caption==='string'&&caption!==name?caption:'');
+     const p={name,ic,category,tag,city};
      if(rail)p.cn=(to?b.subto:b.subfrom)||saved?.cn||'';
      if(xy.every(Number.isFinite)&&Math.abs(xy[0])<=85.051129&&Math.abs(xy[1])<=180)p.xy=xy.slice();
      const googleRef=saved?saved.googleRef:(to?b.toGoogleRef:b.fromGoogleRef);
@@ -194,6 +196,9 @@ const flightItinerary=(()=>{
        p.xy=a.p.xy.slice();delete p.unlocated;delete p.address;
      }else if(!p.xy&&p.address===old[subject+'Address']){
        if(a.p.address)p.address=a.p.address;else delete p.address;
+     }
+     if(!to&&VISIT_TYPES[b.kind]&&(old.city??'')!==(b.city??'')&&(!p.city||p.city===old.city)){
+       p.city=b.city||'';
      }
      return id;
    }
