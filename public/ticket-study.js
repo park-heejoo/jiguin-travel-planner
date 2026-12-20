@@ -52,7 +52,7 @@
   if(visit){
    if(b.at)schedule+=clock(b.at,startLabel);
    else if(b.end)schedule+=clock(b.end,endLabel);
-   schedule+=title(b.from,b.subfrom);
+   schedule+=title(b.from,join(b.city,b.subfrom));
    if(paired)schedule+=clock(b.end,endLabel);
   }else if(paired){
    schedule=clock(b.at,startLabel)+title(b.from,stay?join('체크인',nights):b.subfrom)
