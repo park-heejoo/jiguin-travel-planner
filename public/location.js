@@ -627,6 +627,46 @@ function placeCityChoices(t){
 function bindPlaceCity(form){
  const input=form.elements.city,list=form.querySelector('#placeCityList');
  const cities=placeCityChoices(trip());
+ // Touch devices use a picker first. The original input remains the saved value.
+ if(matchMedia('(max-width:700px), (pointer:coarse)').matches){
+  const picker=document.createElement('select');
+  picker.id='cityPicker';
+  picker.add(new Option('선택 안 함',''));
+  const manual=new Option('직접 입력','');
+  function sync(){
+   const value=input.value;
+   if(value&&!cities.includes(value))cities.push(value);
+   picker.length=1;
+   for(const city of cities)picker.add(new Option(city,city));
+   picker.add(manual);
+   picker.value=value;
+   input.hidden=true;
+  }
+  const field=input.parentElement;
+  field.querySelector('svg')?.remove();
+  field.previousElementSibling.htmlFor=picker.id;
+  input.setAttribute('aria-label','도시 직접 입력');
+  input.placeholder='도시 이름 입력';
+  for(const attribute of ['role','aria-autocomplete','aria-expanded','aria-controls'])input.removeAttribute(attribute);
+  field.prepend(picker);
+  let edited=false;
+  picker.onchange=()=>{
+   edited=true;
+   const typing=manual.selected;
+   input.hidden=!typing;
+   input.value=typing?'':picker.value;
+   input.dispatchEvent(new Event('input',{bubbles:true}));
+   if(typing)input.focus();
+  };
+  input.addEventListener('keydown',e=>{
+   if(e.key==='Enter'&&!e.isComposing){e.preventDefault();input.blur()}
+  });
+  input.addEventListener('citysync',sync);
+  sync();
+  return name=>{
+   if(!edited&&!input.value&&name){input.value=name.slice(0,60);sync()}
+  };
+ }
  const norm=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
  let active=-1,rows=[],edited=false;
  function hide(){

@@ -571,7 +571,10 @@ function bindBookingLocations(form,b){
       title.value=String(item.name||'').slice(0,100);
       selected.querySelector('span').textContent=title.value||q.value;
       selected.hidden=false;find.hidden=true;manual.hidden=true;verify.hidden=false;refreshLink();
-      if(!fields.city.disabled&&!fields.city.value.trim()&&item.city)fields.city.value=item.city.slice(0,100);
+      if(!fields.city.disabled&&!fields.city.value.trim()&&item.city){
+        fields.city.value=item.city.slice(0,100);
+        fields.city.dispatchEvent(new Event('citysync'));
+      }
       if(prefill&&title.value){
         const dest=VISIT_TYPES[kind]&&kind!=='dining'?'subfrom':side;
         if(!fields[dest].value.trim())fields[dest].value=title.value;

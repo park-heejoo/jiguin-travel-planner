@@ -1,7 +1,7 @@
 // Precache a versioned, closed list of public app files. Never intercept
 // authentication, user data, flight APIs or arbitrary third-party requests.
 const prefix='jiguin-shell-';
-const name=prefix+'1cfcddb66f262293';
+const name=prefix+'2670e9a0ea8f7a73';
 const gate='/firebase-gate.js?v=5bab52d55094';
 const files=new Set([
   "/",
@@ -29,7 +29,7 @@ const files=new Set([
   "/desktop.css?v=5cf8f16ec428",
   "/desktop.js?v=caf4f524b924",
   "/editing.css?v=5e7fa513760f",
-  "/editing.js?v=bf0bf7c18eeb",
+  "/editing.js?v=4237d85dfbbf",
   "/family.js?v=3bdeb37878c4",
   "/firebase-gate.js?v=5bab52d55094",
   "/firebase-transport.js?v=f030a60aa957",
@@ -38,7 +38,7 @@ const files=new Set([
   "/frame.css?v=d32c412bf1fb",
   "/icons.js?v=23f908f507db",
   "/jiguin-xlsx.js?v=70d69df3fba8",
-  "/location.js?v=dd87b0244e83",
+  "/location.js?v=ff5b85a464bb",
   "/mainland.js?v=14cfa216b9e4",
   "/manifest.webmanifest",
   "/map-style.js?v=41797022d854",
@@ -47,8 +47,8 @@ const files=new Set([
   "/mobile-sheet.js?v=e2cf69d1423c",
   "/offline-store.js?v=b269a85a51f4",
   "/phone.css?v=8743ed604879",
-  "/places.css?v=1e9ace2b6790",
-  "/places.js?v=3c0787630a92",
+  "/places.css?v=e74a60020366",
+  "/places.js?v=b434c9178876",
   "/plan.css?v=5c1e4cb46676",
   "/stop-order.js?v=7eccb37ba8ab",
   "/style.css?v=0c7fcb827b4d",

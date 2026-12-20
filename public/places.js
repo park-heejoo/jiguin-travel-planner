@@ -136,15 +136,16 @@ function itemLine(id,list){
  const marker=site&&visit>=0?(visit+1)+'일차':'';
  const meta=marker?'<span class="entry-day">'+marker+'</span>':'';
  const action=site?(marker?button('gotoitem',marker,'Check','shelf-done',itemAttr(id)+' data-day="'+visit+'"'):button('assign','담기','Plus','shelf-assign',itemAttr(id))):'';
+ const mapped=site&&hasPoint(p);
  return `<li class="save-row${site?'':' memo-row'}" data-place="${esc(id)}" style="--mark:${kind.color}">
-  <button class="save-text" data-act="card" aria-haspopup="dialog" ${itemAttr(id)}>
+  <button type="button" class="save-text" ${mapped?'data-map-target aria-label="'+esc(p.name)+' 지도에서 보기"':'data-act="card" aria-haspopup="dialog"'} ${itemAttr(id)}>
    <span class="save-image">${thumb}</span>
    <span class="save-copy"><strong>${esc(p.name)}</strong>
     <span class="save-info">${icon(kind.icon,14)}${sub}${list?'':meta}</span>
     ${list&&p.note?'<span class="save-note">'+esc(p.note)+'</span>':''}
    </span>
-   ${list?'':'<span class="item-open" aria-hidden="true">'+icon('ChevronRight',19)+'</span>'}
   </button>${list?action:''}
+  ${mapped?'<button type="button" class="item-open" data-act="card" aria-haspopup="dialog" aria-label="'+esc(p.name)+' 상세 보기" '+itemAttr(id)+'>'+icon('ChevronRight',19)+'</button>':''}
  </li>`;
 }
 function setupCategoryScroll(categories,strip,slotWidth=57){
@@ -203,7 +204,7 @@ function mountCollection(){
   if(!id||!markers.has(id)){if(peek)peek.hidden=true;return}
   const p=place(id),cat=categoryOf(p),m=markers.get(id),kind=placeKinds[cat],visit=visitDay(id);
   m.setIcon(pinStyle(cat,true)).setZIndexOffset(1100);
-  map.panTo(p.xy,{animate:false});
+  map.setView(p.xy,fromPin?map.getZoom():Math.max(15,map.getZoom()),{animate:false});
   peek.hidden=false;
   peek.innerHTML='<button class="peek-info" data-act="card" '+itemAttr(id)+'>'+icon(kind.icon,20)+'<span><strong>'+esc(p.name)+'</strong><small>'+esc([cat,p.city].filter(Boolean).join(' · '))+'</small></span></button>'+
     (visit<0?button('assign','담기','Plus','shelf-assign',itemAttr(id)):button('gotoitem',(visit+1)+'일차','Check','shelf-done',itemAttr(id)+' data-day="'+visit+'"'))+
@@ -265,9 +266,12 @@ function mountCollection(){
  }
  root.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.classList.contains('save-text')){
-   if(markers.has(b.dataset.id))pick(b.dataset.id);
-   else if(selection)pick('');
+  if(b.hasAttribute('data-map-target')){
+   if(shelfLayout()==='list'){
+    libraryView.mode='map';
+    libraryView.focus=b.dataset.id;
+    paint();
+   }else if(markers.has(b.dataset.id))pick(b.dataset.id);
    return;
   }
   if(b.dataset.kind){

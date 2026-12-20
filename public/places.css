@@ -180,12 +180,18 @@ dialog:has(.geo-editor) .editor label{color:#455061;font-size:.91rem;font-weight
 .memo-row .save-info{color:color-mix(in srgb,var(--mark) 68%,#121922);font-weight:550}
 @media(max-width:370px){.note-categories>div{gap:4px}.note-categories span{letter-spacing:-.05em}}
 
-/* The main button covers the thumbnail, name, chevron and whitespace.
-   Actions in list mode keep their own click targets above it. */
+/* Extend both hit areas to the row edges, with no visible divider. */
 .save-row .save-text::after{content:'';position:absolute;inset:0;border-radius:14px}
 .save-row .save-text:focus-visible{outline:none}
 .save-row .save-text:focus-visible::after{outline:2px solid #07864e;outline-offset:-2px}
-.save-text .item-open{margin-left:auto;pointer-events:none;width:26px}
+.save-row:has(>.item-open){padding-right:0;gap:0}
+.save-row .save-text[data-map-target]::after{right:64px}
+.save-row>.item-open{position:relative;z-index:1;width:64px;align-self:stretch;margin-block:-4px;justify-items:end;padding-right:11px}
+[data-mode=list] .save-row>.item-open{margin-block:-12px}
+.save-row>.item-open:focus-visible{outline:2px solid #07864e;outline-offset:-2px}
+.place-city-field #cityPicker{width:100%;min-width:0;text-overflow:ellipsis}
+.place-city-field #cityPicker+input:not([hidden]){margin-top:6px}
+.place-city-field #cityPicker+input[hidden]{display:none}
 .save-row>:is(.shelf-assign,.shelf-done){position:relative;z-index:1}
 @media(min-width:701px){
  .shelf-top .display-switch{display:none}

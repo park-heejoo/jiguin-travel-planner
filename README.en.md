@@ -14,6 +14,8 @@ JiguIN is a Korean-language travel planner for desktop and mobile. Group places 
   <img src="docs/tickets.png" width="31%" alt="Bookings in chronological order">
 </p>
 
+Under 보관함, tap a place name to center the map or tap the right edge for details. Notes and entries without a pin open directly. On mobile, choose **직접 입력** in the city picker to type a custom city.
+
 On mobile, drag the handle above the day tabs down to see more of the map, or up to expand the itinerary. At the default height, scrolling takes the map to the top stop with coordinates. Scroll back to the start to see the day’s route. For bookings other than flights and trains, pick a trip city or choose **직접 입력** to enter a different city.
 
 ## Use it on one computer

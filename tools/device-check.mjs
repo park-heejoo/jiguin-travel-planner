@@ -130,7 +130,42 @@ try{
       await handle.press('Enter');
       console.log('PASS drag tracking, snaps, scroll restore, first/second/last pin, route overview, reduced motion');
     }else assert(!await handle.isVisible());
-    await tab.evaluate(()=>bookingForm());
+    await tab.evaluate(()=>location.hash='saved');
+    const row=tab.locator('.save-row:has([data-map-target])').first();
+    await row.waitFor();
+    const left=row.locator('.save-text'),right=row.locator('.item-open');
+    const checkPin=async()=>{
+      await tab.waitForFunction(()=>!!document.querySelector('.save-row.picked')&&!document.querySelector('#dialog').open);
+      assert(await tab.evaluate(()=>map.distance(map.getCenter(),place(document.querySelector('.save-row.picked').dataset.place).xy)<100));
+    };
+    if(width===390){
+      await tab.locator('[data-display=list]').click();
+      await left.click();
+      await checkPin();
+    }
+    await left.click();
+    await left.click();
+    await checkPin();
+    const box=await right.boundingBox();
+    assert.equal(box.width,64);
+    assert(Math.abs(box.height-(await row.boundingBox()).height)<2);
+    await right.click({position:{x:4,y:5}});
+    await tab.waitForSelector('#dialog[open]');
+    await tab.evaluate(()=>{close();placeForm()});
+    if(width===390){
+      const choose=tab.locator('#cityPicker');
+      assert(await tab.locator('#placeCity').isHidden());
+      await choose.selectOption({label:'부산'});
+      assert.equal(await tab.locator('#placeCity').inputValue(),'부산');
+      assert(await tab.locator('#placeCity').isHidden());
+      await choose.selectOption({label:'직접 입력'});
+      assert(await tab.locator('#placeCity').evaluate(e=>e===document.activeElement));
+      await tab.locator('#placeCity').fill('울산');
+      await choose.selectOption({label:'경주'});
+      assert(await tab.locator('#placeCity').isHidden());
+    }
+    console.log('PASS',width,'saved place map, repeated click, full-height detail button and place picker');
+    await tab.evaluate(()=>{close();bookingForm()});
     const form=tab.locator('form[data-form=booking]');
     const kind=form.locator('[name=kind]');
     const city=form.locator('[name=city]');
@@ -140,15 +175,23 @@ try{
       const rect=await kind.boundingBox();
       assert(Math.abs(rect.y-original.y)<1 && Math.abs(rect.x-original.x)<1,'예약 종류 위치 '+k);
       const transport=k==='flight'||k==='rail';
-      assert.equal(await city.isVisible(),!transport);
+      assert.equal(await (width===390?form.locator('#cityPicker'):city).isVisible(),!transport);
       assert.equal(await city.isDisabled(),transport);
       if(transport)continue;
+      if(width===390){
+        await form.locator('#cityPicker').selectOption({label:'경주'});
+        assert(await city.isHidden());
+        assert.equal(await city.inputValue(),'경주');
+        await form.locator('#cityPicker').selectOption({label:'직접 입력'});
+        assert(await city.evaluate(e=>e===document.activeElement));
+      }else{
       await city.click();
       assert(await form.getByRole('option',{name:'부산',exact:true}).isVisible());
       await form.getByRole('option',{name:'경주',exact:true}).click();
       assert.equal(await city.inputValue(),'경주');
       await city.click();
       await form.getByRole('option',{name:'직접 입력',exact:true}).click();
+      }
       await city.fill('통영');
       await city.press('Tab');
       assert.equal(await city.inputValue(),'통영');
@@ -161,8 +204,11 @@ try{
     assert.equal(stay.subfrom,'통영');
     await tab.evaluate(id=>bookingForm(id),stay.id);
     assert.equal(await city.inputValue(),'통영');
-    await city.click();
-    await form.getByRole('option',{name:'경주',exact:true}).click();
+    if(width===390)await form.locator('#cityPicker').selectOption({label:'경주'});
+    else{
+      await city.click();
+      await form.getByRole('option',{name:'경주',exact:true}).click();
+    }
     await form.evaluate(f=>f.requestSubmit());
     await tab.waitForFunction(id=>{
       const b=trip().bookings.find(b=>b.id===id);
