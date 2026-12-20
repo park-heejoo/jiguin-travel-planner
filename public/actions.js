@@ -277,7 +277,7 @@ function tripDocument(t){
    const checkIn=b.day===i,checkOut=stay&&i===b.until;
    const at=stay?(checkIn?b.at:checkOut?b.end:''):(b.at||'');
    const extra=stay?lines([b.subfrom,checkIn?'체크인 '+(b.at||''):checkOut?'':'숙박 중','체크아웃 '+dateTitle(b.until??i)+' '+(b.end||'')]):
-    lines([b.subfrom,b.subto,b.end?(b.to?'도착 ':'종료 ')+b.end:'',b.guests?b.guests+'명':'',b.seat]);
+    lines([b.city,b.subfrom,b.subto,b.end?(b.to?'도착 ':'종료 ')+b.end:'',b.guests?b.guests+'명':'',b.seat]);
    const title=label+(b.kind==='flight'&&b.flightNumber?' '+b.flightNumber:'')+' · '+b.from+(b.to?' → '+b.to:'');
    return {at,html:entry(at,title,extra,b.info)};
   }).sort((a,b)=>(a.at||'99:99').localeCompare(b.at||'99:99')).map(v=>v.html).join('');
