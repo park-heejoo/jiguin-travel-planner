@@ -225,3 +225,13 @@ dialog:has(.booking-detail)::backdrop{background:#151b2a4f;backdrop-filter:blur(
 #placeCityList [aria-selected=true]{font-weight:650;color:#087648}
 #placeCityList [role=option]:is(:hover,.active){background:#eaf6f1}
 #placeCityList [role=option]:has(svg){display:flex;align-items:center;gap:6px;color:#087648;font-weight:550}
+
+/* 예약 모달 상단 고정: 예약 종류·편명·조회 패널 토글 시 위아래/좌우 튐 방지 */
+dialog:has(.editor[data-form="booking"]){
+ --modal-top:clamp(12px,5dvh,48px);
+ margin:var(--modal-top) auto auto;
+ max-height:calc(100dvh - var(--modal-top) - 12px);
+ overflow-y:auto;
+ overscroll-behavior:contain;
+ scrollbar-gutter:stable;
+}
