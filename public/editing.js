@@ -249,9 +249,9 @@ function bookingForm(id='',memo=false){
       ${flightLookup.panel(b.day)}
       <div class="formpair">
         <label><span data-label="from"></span><input name="from" value="${esc(b.from)}" maxlength="100" required></label>
-        <label><span data-label="subfrom"></span><input name="subfrom" value="${esc(b.subfrom)}" maxlength="100"></label>
+        <label><span data-label="subfrom"></span><input name="subfrom" value="${esc(b.kind==='stay'?'':b.subfrom)}" maxlength="100"></label>
       </div>
-      <label data-visit-city hidden>도시 · 선택<input name="city" value="${esc(b.city)}" maxlength="100" placeholder="예) 도쿄, 교토" disabled></label>
+      ${cityField(b.kind==='stay'?b.subfrom:b.city,true)}
       <div class="formpair" data-transport>
         <label>도착지<input name="to" value="${esc(b.to)}" maxlength="100"></label>
         <label><span data-label="subto"></span><input name="subto" value="${esc(b.subto)}" maxlength="100"></label>
@@ -278,6 +278,7 @@ function bookingForm(id='',memo=false){
       ${entryButtons(id,'booking','예약 저장')}
     </form>`);
   const f=dlog.querySelector('form'),fields=f.elements;
+  bindPlaceCity(f);
   const showLookup=flightLookup.bind(f);
   const renderLocations=bindBookingLocations(f,b);
   let previousKind=fields.kind.value,previousDay=Number(fields.day.value);
@@ -287,8 +288,10 @@ function bookingForm(id='',memo=false){
     f.querySelector('[data-flight]').hidden=!flight;
     fields.flightNumber.disabled=!flight;
     showLookup(flight);
-    f.querySelector('[data-visit-city]').hidden=!visit;
-    fields.city.disabled=!visit;
+    f.querySelector('[data-visit-city]').hidden=transport;
+    fields.city.disabled=transport;
+    fields.subfrom.closest('label').hidden=hotel;
+    fields.subfrom.disabled=hotel;
     f.querySelector('[data-transport]').hidden=!transport;
     f.querySelector('[data-stay]').hidden=!!visit;
     if(previousKind!==k){
@@ -304,7 +307,7 @@ function bookingForm(id='',memo=false){
     fields.seat.disabled=k!=='show';
     fields.memo.placeholder=visit?'예약 번호나 입장 안내 등을 적어 두세요.':flight?'예약 번호, 좌석, 터미널 등을 적어 두세요.':'예약 번호, 체크인 안내 등을 적어 두세요.';
     for(const [key,text] of Object.entries({
-      from:visit?visit.name:hotel?'숙소 이름':'출발지',subfrom:visit?visit.place+' · 선택':hotel?'지역 · 선택':flight?'출발 공항 코드 · 선택':'출발역 현지 이름 · 선택',
+      from:visit?visit.name:hotel?'숙소 이름':'출발지',subfrom:visit?visit.place+' · 선택':flight?'출발 공항 코드 · 선택':'출발역 현지 이름 · 선택',
       subto:flight?'도착 공항 코드 · 선택':'도착역 현지 이름 · 선택',
       day:visit?'예약 날짜':hotel?'체크인 날짜':'출발일',at:(visit?visit.time:hotel?'체크인 시각':'출발 시각')+' · 선택',end:(visit?'종료 시각':hotel?'체크아웃 시각':'도착 시각')+' · 선택'
     })) f.querySelector('[data-label="'+key+'"]').textContent=text;
@@ -347,7 +350,7 @@ function saveBooking(form,get){
     group.scrollIntoView({block:'nearest'});
     return;
   }
-  const next={...old,id:id||uid(),kind,day:start,until,from:get('from'),to:transport?get('to'):'',subfrom:get('subfrom'),subto:transport?get('subto'):'',
+  const next={...old,id:id||uid(),kind,day:start,until,from:get('from'),to:transport?get('to'):'',subfrom:stay?get('city'):get('subfrom'),subto:transport?get('subto'):'',
     guests:visit?get('guests'):'',seat:kind==='show'?get('seat'):'',
     at:get('at'),end:get('end'),info:get('memo'),point:[]};
   if(visit&&get('city'))next.city=get('city');
@@ -525,9 +528,7 @@ function bindBookingLocations(form,b){
         if(!position)return;
         if(current&&position.every((x,i)=>Math.abs(x-current[i])<1e-7))select({xy:current,name:title.value,googleRef:q.dataset.googleRef},id.value,false);
         else if(nearby?.provider==='directory'){
-          if(kind==='stay'&&!fields.subfrom.value.trim())fields.subfrom.value=nearby.city;
-          else if(VISIT_TYPES[kind]&&!fields.city.value.trim()&&nearby.city)fields.city.value=nearby.city;
-          select({xy:position,name:nearby.name},'',kind==='stay');
+          select({xy:position,name:nearby.name,city:nearby.city},'',kind==='stay');
         }
         else select({xy:position,googleRef:confirmedRef(nearby,position)},'',false);
       };
@@ -570,6 +571,7 @@ function bindBookingLocations(form,b){
       title.value=String(item.name||'').slice(0,100);
       selected.querySelector('span').textContent=title.value||q.value;
       selected.hidden=false;find.hidden=true;manual.hidden=true;verify.hidden=false;refreshLink();
+      if(!fields.city.disabled&&!fields.city.value.trim()&&item.city)fields.city.value=item.city.slice(0,100);
       if(prefill&&title.value){
         const dest=VISIT_TYPES[kind]&&kind!=='dining'?'subfrom':side;
         if(!fields[dest].value.trim())fields[dest].value=title.value;

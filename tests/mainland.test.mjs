@@ -75,8 +75,9 @@ test('different ID cannot return the expected Google reference',async()=>{
 });
 
 const itinerary=readFileSync(new URL('../public/flight-itinerary.js',import.meta.url),'utf8');
-const flights=Function('JIGUIN_AIRPORTS','JIGUIN_AIRPORT_KO','KIND','PLACES','insertStop',
- itinerary+';return flightItinerary')({},{},{stay:['stay','Bed'],rail:['rail','Train']},{},(d,id,time)=>d.stops.push([id,time]));
+const types=Function(readFileSync(new URL('../public/data.js',import.meta.url),'utf8')+';return VISIT_TYPES')();
+const flights=Function('VISIT_TYPES','JIGUIN_AIRPORTS','JIGUIN_AIRPORT_KO','KIND','PLACES','insertStop',
+ itinerary+';return flightItinerary')(types,{},{},{stay:['stay','Bed'],rail:['rail','Train']},{},(d,id,time)=>d.stops.push([id,time]));
 for(const kind of ['stay','rail']){
  test(kind+' keeps correct original reference for both generated stops',()=>{
   const trip={custom:{},bookings:[],days:[{stops:[]},{stops:[]}],saved:[]};

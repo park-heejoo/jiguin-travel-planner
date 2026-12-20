@@ -73,14 +73,13 @@ async function run(mode,width,scenario){
   const isView=scenario.startsWith('viewport'),isPin=scenario.startsWith('fullpin');
   const blockedCN=scenario==='cn-blocked-search',again=scenario==='cn-again-search';
   const remoteReview=scenario==='cn-confirm-search'||scenario==='cn-confirm-save';
-  const useOriginal=scenario==='cn-review-original-search';
   const china=scenario.startsWith('cn-auto')||again,review=scenario.startsWith('cn-review'),gps=scenario.startsWith('cn-gps');
   const original=[33.9153402,114.4425933],converted={lat:33.9166179,lng:114.4367827};
   const hotel={...converted,placeId:'ChIJExampleSyntheticPlace01',converted:true,datum:'WGS84',googleRaw:original};
   const local=fromMarker||review||gps||isDms||isView||isPin||labelOnly||offline;
   const approx=scenario.startsWith('estimate')||isView;
   const amapInput=fromMarker?amapMarker:'【고덕지도】나만의 장소 '+fixture.url+'?extra=privateValue 分享给你';
-  const raw=amap?amapInput:gps?coords(converted).join(','):review?'https://www.google.com/maps/place/Test/data=!3d33.9153402!4d114.4425933':labelOnly?labelLink:isLong?longLink:isDms?dmsLink:isView?viewportLink:isPin?fullPinLink:shortLink;
+  const raw=amap?amapInput:gps?coords(converted).join(','):scenario==='cn-review-query-search'?'https://www.google.com/maps?q=33.9153402,114.4425933':review?'https://www.google.com/maps/place/Test/data=!3d33.9153402!4d114.4425933':labelOnly?labelLink:isLong?longLink:isDms?dmsLink:isView?viewportLink:isPin?fullPinLink:shortLink;
   let release, delivered;
   const gate=new Promise(r=>release=r);
   const done=new Promise(r=>delivered=r);
@@ -276,7 +275,7 @@ async function run(mode,width,scenario){
       await settle();
       assert.ok((await input.getAttribute('data-google-ref')).includes(hotel.placeId));
     }
-    if(review||blockedCN||remoteReview||border){
+    if(blockedCN||remoteReview||border){
       if(blockedCN){
         assert.match(await status.innerText(),/조회 중단/);
         assert.match(await status.innerText(),/추정 위치/);
@@ -284,25 +283,23 @@ async function run(mode,width,scenario){
       await unchanged();
       await use.waitFor({state:'visible'});
       await layout();
-      assert.match(await status.innerText(),/보정 후보 ·/);
       const showOriginal=status.getByRole('button',{name:'원본 보기',exact:true});
       const showCorrected=status.getByRole('button',{name:'보정 후보 보기',exact:true});
-      assert(await showOriginal.isVisible());
-      if(useOriginal||scenario==='cn-review-roundtrip-search'){
+      if(border){
+        assert.match(await status.innerText(),/보정 후보 ·/);
         await showOriginal.click();
         assert.match(await status.innerText(),/원본 좌표 ·/);
-        assert(await showCorrected.isVisible());
-        if(!useOriginal){
-          await showCorrected.click();
-          assert.match(await status.innerText(),/보정 후보 ·/);
-          assert(await showOriginal.isVisible());
-        }
+        await showCorrected.click();
+        assert.match(await status.innerText(),/보정 후보 ·/);
+        assert(await showOriginal.isVisible());
+      }else{
+        assert.equal(await showOriginal.count()+await showCorrected.count(),0);
       }
       await unchanged();
       await use.click();
       await settle();
     }
-    let target=useOriginal?{lat:original[0],lng:original[1]}:blockedCN||china||review||remoteReview||gps||fromMarker?converted:stale?replacement:amap?fixture.expected:isDms?dmsPoint:isView?viewportPoint:approx?tentative:isPin?exact:serverPoint;
+    let target=blockedCN||china||review||remoteReview?{lat:original[0],lng:original[1]}:gps||fromMarker?converted:stale?replacement:amap?fixture.expected:isDms?dmsPoint:isView?viewportPoint:approx?tentative:isPin?exact:serverPoint;
     if(stale){
       await unchanged();
       assert.equal(await input.inputValue(),coords(replacement).join(', '),'Late result overwrote edited coordinates');
@@ -358,7 +355,7 @@ async function run(mode,width,scenario){
       assert.equal(url.searchParams.get('query'),gps?coords(converted).join(','):original.join(','));
       assert.equal(url.searchParams.get('query_place_id'),china||remoteReview?hotel.placeId:null);
       assert.deepEqual(trip.custom.p.xy,sample.custom.p.xy);
-      if(isBooking)assert.equal(trip.bookings[0].fromGoogleRef,saved.googleRef);
+      if(isBooking)assert.equal(trip.bookings[0].fromGoogleRef||'',saved.googleRef||'');
     }
     if(blockedCN)assert(!saved.googleRef,'Unverified estimate retained a Google place ID');
     if(amap){
@@ -387,7 +384,7 @@ try{
   const all=['short-search','short-save','long-search','long-save','dms-search','dms-save','viewport-search','viewport-save',
     'fullpin-search','fullpin-offline-save','estimate-search','estimate-save','estimate-long-search','estimate-replace','stale','stale-long-save','failure','throttle','invalid','offline','label-search','suggestion-search'];
   if(direct)all.push('cn-auto-search','cn-auto-save','cn-review-search','cn-gps-search','cn-again-search','cn-blocked-search',
-    'cn-confirm-search','cn-confirm-save','cn-review-original-search','cn-review-roundtrip-search',
+    'cn-confirm-search','cn-confirm-save','cn-review-save','cn-review-query-search',
     'amap-short-search','amap-short-save','amap-local-search','amap-failure-search','amap-failure-save',
     'amap-stale-search','amap-border-search','amap-offline-search');
   const defaults=all;

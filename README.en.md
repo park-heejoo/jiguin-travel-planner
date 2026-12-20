@@ -14,6 +14,8 @@ JiguIN is a Korean-language travel planner for desktop and mobile. Group places 
   <img src="docs/tickets.png" width="31%" alt="Bookings in chronological order">
 </p>
 
+On mobile, drag the handle above the day tabs down to see more of the map, or up to expand the itinerary. At the default height, scrolling takes the map to the top stop with coordinates. Scroll back to the start to see the day’s route. For bookings other than flights and trains, pick a trip city or choose **직접 입력** to enter a different city.
+
 ## Use it on one computer
 
 1. Install [Node.js](https://nodejs.org/) 22 or later. Download the repository and unzip it.

@@ -677,20 +677,23 @@ function bindPlaceCity(form){
  list.onclick=e=>{const row=e.target.closest('[data-index]');if(row)choose(Number(row.dataset.index))};
  return name=>{if(!edited&&!input.value&&name)input.value=name.slice(0,60)};
 }
+function cityField(value,booking=false){
+ return `<div class="place-city"${booking?' data-visit-city hidden':''}>
+      <label for="placeCity">도시 · 선택</label>
+      <div class="place-city-field">
+        <input id="placeCity" name="city" value="${esc(value)}" maxlength="${booking?100:60}" autocomplete="off" placeholder="선택 또는 입력"
+          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="placeCityList">
+        ${icon('ChevronDown',16)}
+        <div id="placeCityList" role="listbox" aria-label="여행 도시" hidden></div>
+      </div>
+    </div>`;
+}
 function locationFields(p){
  const cat=isTripPlace(p)?categoryOf(p):(activePlaceCategory()||'기타');
  const options=Object.keys(placeKinds).filter(n=>n!=='메모').map(n=>'<option '+(n===cat?'selected':'')+'>'+n+'</option>').join('');
  return `<div class="formpair location-type">
     <label>분류<select name="category">${options}</select></label>
-    <div class="place-city">
-      <label for="placeCity">도시 · 선택</label>
-      <div class="place-city-field">
-        <input id="placeCity" name="city" value="${esc(p.city)}" maxlength="60" autocomplete="off" placeholder="선택 또는 입력"
-          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="placeCityList">
-        ${icon('ChevronDown',16)}
-        <div id="placeCityList" role="listbox" aria-label="여행 도시" hidden></div>
-      </div>
-    </div>
+    ${cityField(p.city)}
   </div>
   <section class="geo-editor">
    <div class="geo-label"><label for="pointText">위치 · 선택</label>

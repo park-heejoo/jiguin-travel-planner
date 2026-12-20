@@ -208,3 +208,15 @@ body.on-trip-index main:is(:has(.card-comparison),:has(.palette-page)){height:10
 @media(prefers-reduced-motion:reduce){
  .travel-board .itin>.sheet-handle::before{transition:none}
 }
+@media(max-width:640px) and (min-height:471px){
+ .travel-board .sheet-handle{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+ body.trip-view main .travel-board[data-sliding] .mapwrap{
+  flex:none;height:calc(var(--sheet-y) + var(--sheet-gap));min-height:0;max-height:none;overflow:hidden
+ }
+ .travel-board[data-sliding] .mapwrap #map{
+  height:var(--sheet-map);top:50%;bottom:auto;transform:translate3d(0,-50%,0);pointer-events:none
+ }
+ .travel-board[data-sliding] .itin{margin-top:calc(-1 * var(--sheet-gap))}
+ .travel-board[data-sliding] .sheet-handle{cursor:grabbing}
+ .travel-board #stoplist::after{content:'';display:block;height:var(--tail-space,0px)}
+}

@@ -80,6 +80,97 @@ try{
     await other.p.locator('#acceptBackup').click();
     await other.p.reload();await other.ready();
     assert.deepEqual(await other.p.evaluate(()=>db.trips.map(t=>t.name).sort()),['부산 · 경주','수원 · 용인'].sort());
+    // Isolated fixture, so form submissions never change the backup under test.
+    const ui=await open();
+    const tab=ui.p;
+    await tab.locator('#tripFilePicker').setInputFiles(relative('../examples/busan.json'));
+    await tab.waitForSelector('#stoplist');
+    const handle=tab.locator('.sheet-handle');
+    if(width===390){
+      const panel=tab.locator('.travel-board');
+      const list=tab.locator('#stoplist');
+      const coords=await tab.evaluate(()=>trip().days[0].stops.map(([id])=>place(id).xy));
+      const zoom=await tab.evaluate(()=>map.getZoom());
+      const at=async i=>tab.waitForFunction(xy=>map.distance(map.getCenter(),xy)<12,coords[i]);
+      await list.evaluate(el=>el.scrollTop=6);
+      await at(0);
+      await list.evaluate(el=>el.scrollTop+=el.children[1].getBoundingClientRect().top-el.getBoundingClientRect().top);
+      await at(1);
+      const before=await list.evaluate(el=>el.scrollTop);
+      const cdp=await ui.c.newCDPSession(tab);
+      const swipe=async (amount,state)=>{
+        const rect=await handle.boundingBox();
+        const touch=(type,dy)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:dy==null?[]:[{x:180,y:rect.y+12+dy}]});
+        await touch('touchStart',0);
+        for (const dy of [amount/3,amount*2/3,amount]){
+          await touch('touchMove',dy);
+          await tab.waitForFunction(y=>Math.abs(document.querySelector('.sheet-handle').getBoundingClientRect().top-y)<3,rect.y+dy);
+        }
+        await touch('touchEnd');
+        await tab.waitForSelector('.sheet-handle[data-state="'+state+'"]');
+        assert.equal(await panel.getAttribute('data-sliding'),null);
+      };
+      await swipe(240,'peek');
+      assert(!await list.isVisible());
+      assert(await tab.locator('.day-strip').isVisible());
+      await swipe(-240,'half');
+      assert.equal(await list.evaluate(el=>el.scrollTop),before);
+      await at(1);
+      await list.evaluate(el=>el.scrollTop=el.scrollHeight);
+      await at(coords.findLastIndex(xy=>Array.isArray(xy)));
+      await list.evaluate(el=>el.scrollTop=0);
+      await tab.waitForFunction(z=>map.getZoom()===z,zoom);
+      await swipe(-190,'full');
+      await swipe(190,'half');
+      await tab.emulateMedia({reducedMotion:'reduce'});
+      await handle.click();
+      assert.equal(await handle.getAttribute('data-state'),'peek');
+      await handle.press('Enter');
+      assert.equal(await handle.getAttribute('data-state'),'full');
+      await handle.press('Enter');
+      console.log('PASS drag tracking, snaps, scroll restore, first/second/last pin, route overview, reduced motion');
+    }else assert(!await handle.isVisible());
+    await tab.evaluate(()=>bookingForm());
+    const form=tab.locator('form[data-form=booking]');
+    const kind=form.locator('[name=kind]');
+    const city=form.locator('[name=city]');
+    const original=await kind.boundingBox();
+    for(const k of ['stay','dining','show','entry','tour','other','rail','flight']){
+      await kind.selectOption(k);
+      const rect=await kind.boundingBox();
+      assert(Math.abs(rect.y-original.y)<1 && Math.abs(rect.x-original.x)<1,'예약 종류 위치 '+k);
+      const transport=k==='flight'||k==='rail';
+      assert.equal(await city.isVisible(),!transport);
+      assert.equal(await city.isDisabled(),transport);
+      if(transport)continue;
+      await city.click();
+      assert(await form.getByRole('option',{name:'부산',exact:true}).isVisible());
+      await form.getByRole('option',{name:'경주',exact:true}).click();
+      assert.equal(await city.inputValue(),'경주');
+      await city.click();
+      await form.getByRole('option',{name:'직접 입력',exact:true}).click();
+      await city.fill('통영');
+      await city.press('Tab');
+      assert.equal(await city.inputValue(),'통영');
+    }
+    await kind.selectOption('stay');
+    await form.locator('[name=from]').fill('테스트 호텔');
+    await form.evaluate(f=>f.requestSubmit());
+    await tab.waitForFunction(()=>trip().bookings.some(b=>b.from==='테스트 호텔'));
+    const stay=await tab.evaluate(()=>trip().bookings.find(b=>b.from==='테스트 호텔'));
+    assert.equal(stay.subfrom,'통영');
+    await tab.evaluate(id=>bookingForm(id),stay.id);
+    assert.equal(await city.inputValue(),'통영');
+    await city.click();
+    await form.getByRole('option',{name:'경주',exact:true}).click();
+    await form.evaluate(f=>f.requestSubmit());
+    await tab.waitForFunction(id=>{
+      const b=trip().bookings.find(b=>b.id===id);
+      return b.subfrom==='경주'&&b.point.length===2&&b.point.every(k=>trip().custom[k]?.city==='경주');
+    },stay.id);
+    await ui.c.close();
+    console.log('PASS',width,'booking selector, custom input, stay edit and both itinerary stops');
+
     await c.close();await other.c.close();
     console.log('PASS',width,'offline editing, persistence, XLSX, JSON backup and profile isolation');
   }

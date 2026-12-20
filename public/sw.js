@@ -1,12 +1,12 @@
 // Precache a versioned, closed list of public app files. Never intercept
 // authentication, user data, flight APIs or arbitrary third-party requests.
 const prefix='jiguin-shell-';
-const name=prefix+'20261220b0010001';
+const name=prefix+'1cfcddb66f262293';
 const gate='/firebase-gate.js?v=5bab52d55094';
 const files=new Set([
   "/",
   "/account.css?v=9d3638b8dea0",
-  "/actions.js?v=20261220a006",
+  "/actions.js?v=2fc66cce6fb1",
   "/airport-data.js?v=f230020084ec",
   "/airport-ko.js?v=ce69324fadbc",
   "/amap.js?v=5d680347f943",
@@ -25,26 +25,26 @@ const files=new Set([
   "/assets/leaflet.js?v=dc71f8a6880b",
   "/assets/protomaps-leaflet.min.js?v=c84d524f42a2",
   "/basemap.js?v=afd818fb5f85",
-  "/data.js?v=20261220a001",
+  "/data.js?v=1eebc2d33e82",
   "/desktop.css?v=5cf8f16ec428",
   "/desktop.js?v=caf4f524b924",
-  "/editing.css?v=20261220a007",
-  "/editing.js?v=20261220a003",
+  "/editing.css?v=5e7fa513760f",
+  "/editing.js?v=bf0bf7c18eeb",
   "/family.js?v=3bdeb37878c4",
   "/firebase-gate.js?v=5bab52d55094",
   "/firebase-transport.js?v=f030a60aa957",
-  "/flight-itinerary.js?v=20261220a002",
+  "/flight-itinerary.js?v=70a6d5d9cb7a",
   "/flight-lookup.js?v=4d6e1f4e2c46",
-  "/frame.css?v=20261220a008",
+  "/frame.css?v=d32c412bf1fb",
   "/icons.js?v=23f908f507db",
   "/jiguin-xlsx.js?v=70d69df3fba8",
-  "/location.js?v=735a13fc4e26",
+  "/location.js?v=dd87b0244e83",
   "/mainland.js?v=14cfa216b9e4",
   "/manifest.webmanifest",
   "/map-style.js?v=41797022d854",
   "/mini-period.css?v=3bf4b80fd163",
   "/mini-period.js?v=c2001ae03bed",
-  "/mobile-sheet.js?v=20261220a009",
+  "/mobile-sheet.js?v=e2cf69d1423c",
   "/offline-store.js?v=b269a85a51f4",
   "/phone.css?v=8743ed604879",
   "/places.css?v=1e9ace2b6790",
@@ -53,11 +53,11 @@ const files=new Set([
   "/stop-order.js?v=7eccb37ba8ab",
   "/style.css?v=0c7fcb827b4d",
   "/ticket-study.css?v=2adc951d86e3",
-  "/ticket-study.js?v=20261220a004",
+  "/ticket-study.js?v=bdfd72d82ee6",
   "/trip-index.js?v=9d9a75f80bc0",
   "/trip-sync.js?v=6809a29c0026",
   "/trips.css?v=213fd4b55836",
-  "/validate-import.js?v=20261220a005"
+  "/validate-import.js?v=9d7d19c290ac"
 ]);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(name);
