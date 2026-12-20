@@ -244,15 +244,14 @@ function bookingForm(id='',memo=false){
     t.days.map((_,n)=>`<option value="${n}" ${i===n?'selected':''}>${n+1}일차 · ${date(t,n)}</option>`).join(''):dayOptions(i);
   modal(id?'예약 수정':'예약 추가',`
     <form class="form editor" data-form="booking" ${itemAttr(id)}>
-      <div class="formpair">
-        <label>예약 종류<select name="kind">${Object.entries(KIND).map(([k,[label]])=>`<option value="${k}" ${b.kind===k?'selected':''}>${label}</option>`).join('')}</select></label>
-        <label data-flight hidden>편명 · 선택<input name="flightNumber" type="text" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="예) KE123" maxlength="16" value="${esc(b.flightNumber)}" disabled></label>
-      </div>
+      <label>예약 종류<select name="kind">${Object.entries(KIND).map(([k,[label]])=>`<option value="${k}" ${b.kind===k?'selected':''}>${label}</option>`).join('')}</select></label>
+      <label data-flight hidden>편명 · 선택<input name="flightNumber" type="text" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="예) KE123" maxlength="16" value="${esc(b.flightNumber)}" disabled></label>
       ${flightLookup.panel(b.day)}
       <div class="formpair">
         <label><span data-label="from"></span><input name="from" value="${esc(b.from)}" maxlength="100" required></label>
         <label><span data-label="subfrom"></span><input name="subfrom" value="${esc(b.subfrom)}" maxlength="100"></label>
       </div>
+      <label data-visit-city hidden>도시 · 선택<input name="city" value="${esc(b.city)}" maxlength="100" placeholder="예) 도쿄, 교토" disabled></label>
       <div class="formpair" data-transport>
         <label>도착지<input name="to" value="${esc(b.to)}" maxlength="100"></label>
         <label><span data-label="subto"></span><input name="subto" value="${esc(b.subto)}" maxlength="100"></label>
@@ -288,6 +287,8 @@ function bookingForm(id='',memo=false){
     f.querySelector('[data-flight]').hidden=!flight;
     fields.flightNumber.disabled=!flight;
     showLookup(flight);
+    f.querySelector('[data-visit-city]').hidden=!visit;
+    fields.city.disabled=!visit;
     f.querySelector('[data-transport]').hidden=!transport;
     f.querySelector('[data-stay]').hidden=!!visit;
     if(previousKind!==k){
@@ -349,6 +350,8 @@ function saveBooking(form,get){
   const next={...old,id:id||uid(),kind,day:start,until,from:get('from'),to:transport?get('to'):'',subfrom:get('subfrom'),subto:transport?get('subto'):'',
     guests:visit?get('guests'):'',seat:kind==='show'?get('seat'):'',
     at:get('at'),end:get('end'),info:get('memo'),point:[]};
+  if(visit&&get('city'))next.city=get('city');
+  else delete next.city;
   if(kind==='flight'||old?.flightNumber)next.flightNumber=flightNumber;
   readBookingLocations(next,get,form);
   if(kind==='flight')next.airportMode=get('airportMode')||'auto';
@@ -523,6 +526,7 @@ function bindBookingLocations(form,b){
         if(current&&position.every((x,i)=>Math.abs(x-current[i])<1e-7))select({xy:current,name:title.value,googleRef:q.dataset.googleRef},id.value,false);
         else if(nearby?.provider==='directory'){
           if(kind==='stay'&&!fields.subfrom.value.trim())fields.subfrom.value=nearby.city;
+          else if(VISIT_TYPES[kind]&&!fields.city.value.trim()&&nearby.city)fields.city.value=nearby.city;
           select({xy:position,name:nearby.name},'',kind==='stay');
         }
         else select({xy:position,googleRef:confirmedRef(nearby,position)},'',false);
